@@ -13,6 +13,7 @@ let package = Package(
     ],
     products: [
         .library(name: "ASCII", targets: ["ASCII"]),
+        .library(name: "ASCII Decimal Machine", targets: ["ASCII Decimal Machine"]),
         .library(name: "ASCII Foundation Integration", targets: ["ASCII Foundation Integration"]),
         .library(name: "ASCII Test Support", targets: ["ASCII Test Support"]),
         .library(name: "ASCII Parser Test Support", targets: ["ASCII Parser Test Support"]),
@@ -22,6 +23,10 @@ let package = Package(
         .trait(name: "Coder", description: "Absorbed Coder integration", enabledTraits: ["Parser"]),
         .trait(name: "Parser", description: "Absorbed Parser integration"),
         .trait(name: "Serializer", description: "Absorbed Serializer integration"),
+        .trait(
+            name: "ASCIIDecimalMachine",
+            description: "ASCII Decimal Machine and the binary parser machine only it needs"
+        ),
     ],
     dependencies: [
 
@@ -33,7 +38,10 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main",
-            traits: [.trait(name: "Serializer", condition: .when(traits: ["Serializer"]))]
+            traits: [
+                .trait(name: "Serializer", condition: .when(traits: ["Serializer"])),
+                .trait(name: "Parser", condition: .when(traits: ["ASCIIDecimalMachine"])),
+            ]
         ),
         .package(url: "https://github.com/rule-codes/checkpoint", branch: "main"),
         .package(
@@ -65,6 +73,23 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
+        .target(
+            name: "ASCII Decimal Machine",
+            dependencies: [
+                .target(name: "ASCII"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Binary Machine", package: "binary", condition: .when(traits: ["ASCIIDecimalMachine"])),
+                .product(name: "Byte", package: "byte"),
+            ]
+        ),
+        .testTarget(
+            name: "ASCII Decimal Machine Tests",
+            dependencies: [
+                .target(name: "ASCII Decimal Machine"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Binary Machine", package: "binary", condition: .when(traits: ["ASCIIDecimalMachine"])),
+            ]
+        ),
         .target(
             name: "ASCII",
             dependencies: [

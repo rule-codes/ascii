@@ -2,6 +2,8 @@
 
 Use this package when you read or write bytes as ASCII text: naming characters by their ASCII names, classifying and case-converting bytes, normalising line endings, and converting integers and decimal floating-point numbers to and from ASCII digits. Start from `ASCII.Code`, one ASCII character held as a byte, and `ASCII.Classification`. With the `Parser` trait, `ASCII.Newline`, `ASCII.Whitespace`, `ASCII.Comment`, `ASCII.Identifier` and `ASCII.Quoted` parse the lexical pieces of a text format from a `Substring.UTF8View`. To read numbers, use `ASCII.Decimal.Parser`, `ASCII.Hexadecimal.Parser`, `ASCII.Octal.Parser`, `ASCII.Binary.Parser` or `ASCII.Decimal.Float.Parser`. To write them, use `ASCII.Decimal.Serializer`, `ASCII.Hexadecimal.Serializer`, `ASCII.Octal.Serializer` or `ASCII.Binary.Serializer`. `ASCII.Decimal.Coder` does both from one configuration. To give your own byte carrier ASCII constants, use `ASCII.Namespace` through the `ascii` member on `Carrier.Protocol`. For Unicode text, use `Swift.String`. To turn byte offsets in source text into line:column locations, use the sibling swift-text.
 
+`ASCII.Decimal.Machine`, behind the trait `ASCIIDecimalMachine`, parses ASCII decimal integers as binary machine parsers.
+
 ## Laws
 
 - Classification works on byte values, not Unicode properties. Whitespace is exactly HT, LF, CR and SP: VT and FF do not count. Control is 0x00 to 0x1F plus DEL. Printable is 0x20 to 0x7E, and visible is the same range without SP. A byte at or above 0x80 satisfies no classification predicate. `ASCII.Classification.isAllLowercase` and `ASCII.Classification.isAllUppercase` hold when no letter of the other case occurs, so input that is empty or holds only digits satisfies both.
@@ -18,3 +20,7 @@ Use this package when you read or write bytes as ASCII text: naming characters b
 - `ASCII.Comment.Line` returns the text after the prefix and stops before CR or LF without consuming it. `ASCII.Comment.Block` returns the text between the outer delimiters. Unless `nestable` is true, the first closing delimiter ends it. When nested, inner delimiters stay in the returned text.
 - `ASCII.Newline.Any` and `ASCII.Whitespace.Vertical` count CR, LF and CRLF each as one newline. `ASCII.Whitespace.Horizontal` takes only spaces and tabs. These and `ASCII.Whitespace.Any` fail on zero matches. `ASCII.Whitespace.Skip` and `ASCII.Newline.Line` never fail.
 - `ASCII.Identifier.CStyle` and `ASCII.Identifier.Custom` return the number of bytes matched, not the text.
+
+### ASCII Decimal Machine
+
+- `ASCII.Decimal.Machine` requires at least one digit and accepts any number of leading zeros. `signed` accepts an optional `+` or `-` (so `-0` is valid). `unsigned` rejects any sign with `.predicateFailed(byte:)`. A value that is too large for the type faults with `.outOfRange` after consuming every digit. It never succeeds on a shorter prefix.
