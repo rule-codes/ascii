@@ -105,6 +105,14 @@ let package = Package(
             path: "Tests/ASCII Tests"
         ),
         .testTarget(
+            name: "ASCII Grammar Tests",
+            dependencies: [
+                .target(name: "ASCII"),
+                .product(name: "Checkpoint", package: "checkpoint"),
+                .product(name: "Parser", package: "parser"),
+            ]
+        ),
+        .testTarget(
             name: "Consolidated ASCII Carrier Tests",
             dependencies: [
                 .target(name: "ASCII"), .product(name: "Carrier", package: "carrier"),
