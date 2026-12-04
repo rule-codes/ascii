@@ -21,6 +21,12 @@
             return buffer
         }
 
+        // swift-linter:disable:next compound identifier
+        // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
+        @available(*, deprecated, renamed: "codes")
+        @inlinable
+        public var asciiCodes: [ASCII.Code] { codes }
+
         @inlinable
         public var serialized: [Byte] {
             codes.map({ $0.byte })
