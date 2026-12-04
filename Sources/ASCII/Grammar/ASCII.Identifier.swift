@@ -6,7 +6,7 @@
         public enum Identifier: Sendable {}
     }
 
-    extension ASCII.Identifier.CStyle: Parsing {
+    extension ASCII.Identifier.C: Parsing {
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Int

@@ -10,6 +10,13 @@ extension ASCII.Decimal {
         guard value <= 9 else { return nil }
         return ASCII.Code(ASCII.Character.Graphic.`0` + value)
     }
+
+    @inlinable
+    public static func value(_ code: ASCII.Code) -> UInt8? {
+        let byte = code.underlying
+        guard ASCII.Classification.isDigit(byte) else { return nil }
+        return byte - ASCII.Character.Graphic.`0`
+    }
 }
 
 extension ASCII.Decimal {

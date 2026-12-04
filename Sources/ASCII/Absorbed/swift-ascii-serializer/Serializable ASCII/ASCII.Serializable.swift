@@ -15,7 +15,7 @@
     extension ASCII.Serializable {
 
         @inlinable
-        public var asciiCodes: [ASCII.Code] {
+        public var codes: [ASCII.Code] {
             var buffer: [ASCII.Code] = []
             Self.serialize(self, into: &buffer)
             return buffer
@@ -23,7 +23,7 @@
 
         @inlinable
         public var serialized: [Byte] {
-            asciiCodes.map({ $0.byte })
+            codes.map({ $0.byte })
         }
     }
 #endif

@@ -5,26 +5,42 @@ extension ASCII.Character {
 
 extension ASCII.Character.Graphic {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x21 in INCITS 4-1986.
     public static let exclamationPoint: UInt8 = 0x21
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0022 in ISO/IEC 10646, QUOTATION MARK.
     public static let quotationMark: UInt8 = 0x22
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0023 in ISO/IEC 10646, NUMBER SIGN.
     public static let numberSign: UInt8 = 0x23
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0024 in ISO/IEC 10646, DOLLAR SIGN.
     public static let dollarSign: UInt8 = 0x24
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0025 in ISO/IEC 10646, PERCENT SIGN.
     public static let percentSign: UInt8 = 0x25
 
     public static let ampersand: UInt8 = 0x26
 
     public static let apostrophe: UInt8 = 0x27
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0028 in ISO/IEC 10646, LEFT PARENTHESIS.
     public static let leftParenthesis: UInt8 = 0x28
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0029 in ISO/IEC 10646, RIGHT PARENTHESIS.
     public static let rightParenthesis: UInt8 = 0x29
 
     public static let asterisk: UInt8 = 0x2A
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+002B in ISO/IEC 10646, PLUS SIGN.
     public static let plusSign: UInt8 = 0x2B
 
     public static let comma: UInt8 = 0x2C
@@ -67,14 +83,24 @@ extension ASCII.Character.Graphic {
 
     public static let semicolon: UInt8 = 0x3B
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003C in ISO/IEC 10646, LESS-THAN SIGN.
     public static let lessThanSign: UInt8 = 0x3C
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003D in ISO/IEC 10646, EQUALS SIGN.
     public static let equalsSign: UInt8 = 0x3D
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003E in ISO/IEC 10646, GREATER-THAN SIGN.
     public static let greaterThanSign: UInt8 = 0x3E
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003F in ISO/IEC 10646, QUESTION MARK.
     public static let questionMark: UInt8 = 0x3F
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0040 in ISO/IEC 10646, COMMERCIAL AT.
     public static let commercialAt: UInt8 = 0x40
 }
 
@@ -135,18 +161,30 @@ extension ASCII.Character.Graphic {
 
 extension ASCII.Character.Graphic {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5B in INCITS 4-1986.
     public static let leftBracket: UInt8 = 0x5B
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5C in INCITS 4-1986.
     public static let reverseSlant: UInt8 = 0x5C
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005C in ISO/IEC 10646, REVERSE SOLIDUS.
     public static let reverseSolidus: UInt8 = reverseSlant
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5D in INCITS 4-1986.
     public static let rightBracket: UInt8 = 0x5D
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005E in ISO/IEC 10646, CIRCUMFLEX ACCENT.
     public static let circumflexAccent: UInt8 = 0x5E
 
     public static let underline: UInt8 = 0x5F
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x60 in INCITS 4-1986.
     public static let leftSingleQuotationMark: UInt8 = 0x60
 }
 
@@ -207,10 +245,16 @@ extension ASCII.Character.Graphic {
 
 extension ASCII.Character.Graphic {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x7B in INCITS 4-1986.
     public static let leftBrace: UInt8 = 0x7B
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007C in ISO/IEC 10646, VERTICAL LINE.
     public static let verticalLine: UInt8 = 0x7C
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x7D in INCITS 4-1986.
     public static let rightBrace: UInt8 = 0x7D
 
     public static let tilde: UInt8 = 0x7E

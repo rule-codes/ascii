@@ -29,7 +29,7 @@
 
         @Test
         func `String raw values serialize as ASCII codes`() {
-            #expect(Command.ok.asciiCodes == [0x4F, 0x4B])
+            #expect(Command.ok.codes == [0x4F, 0x4B])
         }
 
         @Test
@@ -37,7 +37,7 @@
             let value = Command.ok
 
             let expected = value.rawValue.utf8.map { ASCII.Code($0) }
-            #expect(value.asciiCodes == expected)
+            #expect(value.codes == expected)
         }
     }
 
@@ -64,7 +64,7 @@
         @Test
         func `Byte raw values serialize as ASCII codes`() {
             #expect(
-                Frame(rawValue: [0x3E, 0x4F, 0x4B].map(Byte.init(bitPattern:))).asciiCodes == [
+                Frame(rawValue: [0x3E, 0x4F, 0x4B].map(Byte.init(bitPattern:))).codes == [
                     0x3E, 0x4F, 0x4B,
                 ]
             )
@@ -75,7 +75,7 @@
             let value = Frame(rawValue: [0x3E, 0x4F, 0x4B].map(Byte.init(bitPattern:)))
 
             let expected = value.rawValue.map { ASCII.Code(unchecked: $0) }
-            #expect(value.asciiCodes == expected)
+            #expect(value.codes == expected)
         }
     }
 #endif

@@ -15,7 +15,7 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            guard input.first == .ascii.doubleQuote else {
+            guard input.first == .ascii.quotationMark else {
                 throw .missingOpenQuote
             }
             input.removeFirst()
@@ -23,7 +23,7 @@
             var result: [UInt8] = []
 
             while let byte = input.first {
-                if byte == .ascii.doubleQuote {
+                if byte == .ascii.quotationMark {
 
                     input.removeFirst()
                     return String(decoding: result, as: UTF8.self)
@@ -37,7 +37,7 @@
 
                     switch escaped {
                     case .ascii.backslash: result.append(.ascii.backslash)
-                    case .ascii.doubleQuote: result.append(.ascii.doubleQuote)
+                    case .ascii.quotationMark: result.append(.ascii.quotationMark)
                     case .ascii.n: result.append(.ascii.lf)
                     case .ascii.r: result.append(.ascii.cr)
                     case .ascii.t: result.append(.ascii.tab)
@@ -50,7 +50,7 @@
                     }
                 } else if byte == .ascii.lf || byte == .ascii.cr {
 
-                    guard allowNewlines else {
+                    guard multiline else {
                         throw .unexpectedNewline
                     }
                     result.append(byte)
@@ -88,7 +88,7 @@
                     return String(decoding: result, as: UTF8.self)
                 } else if byte == .ascii.lf || byte == .ascii.cr {
 
-                    guard allowNewlines else {
+                    guard multiline else {
                         throw .unexpectedNewline
                     }
                     result.append(byte)

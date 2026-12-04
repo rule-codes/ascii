@@ -1,4 +1,4 @@
-#if ASCIIDecimalMachine
+#if Binary
     public import ASCII
     public import Binary
     public import Binary_Machine

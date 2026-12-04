@@ -3,11 +3,11 @@
     extension ASCII.Quoted {
         public struct Double: Sendable {
 
-            public let allowNewlines: Bool
+            public let multiline: Bool
 
             @inlinable
-            public init(allowNewlines: Bool = false) {
-                self.allowNewlines = allowNewlines
+            public init(multiline: Bool = false) {
+                self.multiline = multiline
             }
         }
     }

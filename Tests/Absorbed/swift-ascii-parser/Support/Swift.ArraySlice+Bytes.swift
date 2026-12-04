@@ -1,6 +1,5 @@
 #if Parser
-    public import Byte
-    import Cursor
+    public import ASCII
 
     extension Swift.ArraySlice where Element == Byte {
 

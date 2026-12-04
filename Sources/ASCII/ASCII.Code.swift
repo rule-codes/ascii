@@ -16,7 +16,7 @@ extension ASCII {
 
 extension ASCII.Code {
     @inlinable
-    public func callAsFunction(case: Swift.Character.Case) -> UInt8 {
+    public func callAsFunction(case: ASCII.Case) -> UInt8 {
         ASCII.Case.Conversion.convert(self, to: `case`).underlying
     }
 }
@@ -230,32 +230,48 @@ extension ASCII.Code {
 
 extension ASCII.Code {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x21 in INCITS 4-1986.
     public static var exclamationPoint: ASCII.Code { ASCII.Code(0x21) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0021 in ISO/IEC 10646, EXCLAMATION MARK.
     public static var exclamationMark: ASCII.Code { ASCII.Code(0x21) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0022 in ISO/IEC 10646, QUOTATION MARK.
     public static var quotationMark: ASCII.Code { ASCII.Code(0x22) }
 
     public static var dquote: ASCII.Code { ASCII.Code(0x22) }
 
-    public static var doubleQuote: ASCII.Code { ASCII.Code(0x22) }
-
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0023 in ISO/IEC 10646, NUMBER SIGN.
     public static var numberSign: ASCII.Code { ASCII.Code(0x23) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0024 in ISO/IEC 10646, DOLLAR SIGN.
     public static var dollarSign: ASCII.Code { ASCII.Code(0x24) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0025 in ISO/IEC 10646, PERCENT SIGN.
     public static var percentSign: ASCII.Code { ASCII.Code(0x25) }
 
     public static var ampersand: ASCII.Code { ASCII.Code(0x26) }
 
     public static var apostrophe: ASCII.Code { ASCII.Code(0x27) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0028 in ISO/IEC 10646, LEFT PARENTHESIS.
     public static var leftParenthesis: ASCII.Code { ASCII.Code(0x28) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0029 in ISO/IEC 10646, RIGHT PARENTHESIS.
     public static var rightParenthesis: ASCII.Code { ASCII.Code(0x29) }
 
     public static var asterisk: ASCII.Code { ASCII.Code(0x2A) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+002B in ISO/IEC 10646, PLUS SIGN.
     public static var plusSign: ASCII.Code { ASCII.Code(0x2B) }
 
     public static var plus: ASCII.Code { ASCII.Code(0x2B) }
@@ -272,7 +288,6 @@ extension ASCII.Code {
 
     public static var slash: ASCII.Code { ASCII.Code(0x2F) }
 
-    public static var forwardSlash: ASCII.Code { ASCII.Code(0x2F) }
 }
 
 extension ASCII.Code {
@@ -304,27 +319,32 @@ extension ASCII.Code {
 
     public static var semicolon: ASCII.Code { ASCII.Code(0x3B) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003C in ISO/IEC 10646, LESS-THAN SIGN.
     public static var lessThanSign: ASCII.Code { ASCII.Code(0x3C) }
 
     public static var lt: ASCII.Code { ASCII.Code(0x3C) }
 
-    public static var lessThan: ASCII.Code { ASCII.Code(0x3C) }
-
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003D in ISO/IEC 10646, EQUALS SIGN.
     public static var equalsSign: ASCII.Code { ASCII.Code(0x3D) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003E in ISO/IEC 10646, GREATER-THAN SIGN.
     public static var greaterThanSign: ASCII.Code { ASCII.Code(0x3E) }
 
     public static var gt: ASCII.Code { ASCII.Code(0x3E) }
 
-    public static var greaterThan: ASCII.Code { ASCII.Code(0x3E) }
-
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003F in ISO/IEC 10646, QUESTION MARK.
     public static var questionMark: ASCII.Code { ASCII.Code(0x3F) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0040 in ISO/IEC 10646, COMMERCIAL AT.
     public static var commercialAt: ASCII.Code { ASCII.Code(0x40) }
 
     public static var at: ASCII.Code { ASCII.Code(0x40) }
 
-    public static var atSign: ASCII.Code { ASCII.Code(0x40) }
 }
 
 extension ASCII.Code {
@@ -384,20 +404,34 @@ extension ASCII.Code {
 
 extension ASCII.Code {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5B in INCITS 4-1986.
     public static var leftBracket: ASCII.Code { ASCII.Code(0x5B) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005B in ISO/IEC 10646, LEFT SQUARE BRACKET.
     public static var leftSquareBracket: ASCII.Code { ASCII.Code(0x5B) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5C in INCITS 4-1986.
     public static var reverseSlant: ASCII.Code { ASCII.Code(0x5C) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005C in ISO/IEC 10646, REVERSE SOLIDUS.
     public static var reverseSolidus: ASCII.Code { ASCII.Code(0x5C) }
 
     public static var backslash: ASCII.Code { ASCII.Code(0x5C) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5D in INCITS 4-1986.
     public static var rightBracket: ASCII.Code { ASCII.Code(0x5D) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005D in ISO/IEC 10646, RIGHT SQUARE BRACKET.
     public static var rightSquareBracket: ASCII.Code { ASCII.Code(0x5D) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005E in ISO/IEC 10646, CIRCUMFLEX ACCENT.
     public static var circumflexAccent: ASCII.Code { ASCII.Code(0x5E) }
 
     public static var circumflex: ASCII.Code { ASCII.Code(0x5E) }
@@ -406,10 +440,16 @@ extension ASCII.Code {
 
     public static var underscore: ASCII.Code { ASCII.Code(0x5F) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005F in ISO/IEC 10646, LOW LINE.
     public static var lowLine: ASCII.Code { ASCII.Code(0x5F) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x60 in INCITS 4-1986.
     public static var leftSingleQuotationMark: ASCII.Code { ASCII.Code(0x60) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0060 in ISO/IEC 10646, GRAVE ACCENT.
     public static var graveAccent: ASCII.Code { ASCII.Code(0x60) }
 
     public static var backtick: ASCII.Code { ASCII.Code(0x60) }
@@ -472,45 +512,27 @@ extension ASCII.Code {
 
 extension ASCII.Code {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x7B in INCITS 4-1986.
     public static var leftBrace: ASCII.Code { ASCII.Code(0x7B) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007B in ISO/IEC 10646, LEFT CURLY BRACKET.
     public static var leftCurlyBracket: ASCII.Code { ASCII.Code(0x7B) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007C in ISO/IEC 10646, VERTICAL LINE.
     public static var verticalLine: ASCII.Code { ASCII.Code(0x7C) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x7D in INCITS 4-1986.
     public static var rightBrace: ASCII.Code { ASCII.Code(0x7D) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007D in ISO/IEC 10646, RIGHT CURLY BRACKET.
     public static var rightCurlyBracket: ASCII.Code { ASCII.Code(0x7D) }
 
     public static var tilde: ASCII.Code { ASCII.Code(0x7E) }
-}
-
-extension ASCII.Code {
-
-    @inlinable
-    public var digitValue: UInt8? {
-        let byte = self.underlying
-        guard ASCII.Classification.isDigit(byte) else { return nil }
-        return byte - ASCII.Character.Graphic.`0`
-    }
-
-    @inlinable
-    public var hexValue: UInt8? {
-        let byte = self.underlying
-        switch byte {
-        case ASCII.Character.Graphic.`0`...ASCII.Character.Graphic.`9`:
-            return byte - ASCII.Character.Graphic.`0`
-
-        case ASCII.Character.Graphic.A...ASCII.Character.Graphic.F:
-            return byte - ASCII.Character.Graphic.A + 10
-
-        case ASCII.Character.Graphic.a...ASCII.Character.Graphic.f:
-            return byte - ASCII.Character.Graphic.a + 10
-
-        default:
-            return nil
-        }
-    }
 }
 
 extension ASCII.Code: Swift.Comparable {

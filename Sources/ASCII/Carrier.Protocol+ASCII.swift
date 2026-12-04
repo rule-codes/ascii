@@ -96,32 +96,48 @@ extension ASCII.Namespace {
 
 extension ASCII.Namespace {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x21 in INCITS 4-1986.
     public static var exclamationPoint: Owner { Owner(ASCII.Code.exclamationPoint.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0021 in ISO/IEC 10646, EXCLAMATION MARK.
     public static var exclamationMark: Owner { Owner(ASCII.Code.exclamationMark.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0022 in ISO/IEC 10646, QUOTATION MARK.
     public static var quotationMark: Owner { Owner(ASCII.Code.quotationMark.underlying) }
 
     public static var dquote: Owner { Owner(ASCII.Code.dquote.underlying) }
 
-    public static var doubleQuote: Owner { Owner(ASCII.Code.doubleQuote.underlying) }
-
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0023 in ISO/IEC 10646, NUMBER SIGN.
     public static var numberSign: Owner { Owner(ASCII.Code.numberSign.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0024 in ISO/IEC 10646, DOLLAR SIGN.
     public static var dollarSign: Owner { Owner(ASCII.Code.dollarSign.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0025 in ISO/IEC 10646, PERCENT SIGN.
     public static var percentSign: Owner { Owner(ASCII.Code.percentSign.underlying) }
 
     public static var ampersand: Owner { Owner(ASCII.Code.ampersand.underlying) }
 
     public static var apostrophe: Owner { Owner(ASCII.Code.apostrophe.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0028 in ISO/IEC 10646, LEFT PARENTHESIS.
     public static var leftParenthesis: Owner { Owner(ASCII.Code.leftParenthesis.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0029 in ISO/IEC 10646, RIGHT PARENTHESIS.
     public static var rightParenthesis: Owner { Owner(ASCII.Code.rightParenthesis.underlying) }
 
     public static var asterisk: Owner { Owner(ASCII.Code.asterisk.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+002B in ISO/IEC 10646, PLUS SIGN.
     public static var plusSign: Owner { Owner(ASCII.Code.plusSign.underlying) }
 
     public static var plus: Owner { Owner(ASCII.Code.plus.underlying) }
@@ -138,7 +154,6 @@ extension ASCII.Namespace {
 
     public static var slash: Owner { Owner(ASCII.Code.slash.underlying) }
 
-    public static var forwardSlash: Owner { Owner(ASCII.Code.forwardSlash.underlying) }
 }
 
 extension ASCII.Namespace {
@@ -170,27 +185,32 @@ extension ASCII.Namespace {
 
     public static var semicolon: Owner { Owner(ASCII.Code.semicolon.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003C in ISO/IEC 10646, LESS-THAN SIGN.
     public static var lessThanSign: Owner { Owner(ASCII.Code.lessThanSign.underlying) }
 
     public static var lt: Owner { Owner(ASCII.Code.lt.underlying) }
 
-    public static var lessThan: Owner { Owner(ASCII.Code.lessThan.underlying) }
-
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003D in ISO/IEC 10646, EQUALS SIGN.
     public static var equalsSign: Owner { Owner(ASCII.Code.equalsSign.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003E in ISO/IEC 10646, GREATER-THAN SIGN.
     public static var greaterThanSign: Owner { Owner(ASCII.Code.greaterThanSign.underlying) }
 
     public static var gt: Owner { Owner(ASCII.Code.gt.underlying) }
 
-    public static var greaterThan: Owner { Owner(ASCII.Code.greaterThan.underlying) }
-
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+003F in ISO/IEC 10646, QUESTION MARK.
     public static var questionMark: Owner { Owner(ASCII.Code.questionMark.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0040 in ISO/IEC 10646, COMMERCIAL AT.
     public static var commercialAt: Owner { Owner(ASCII.Code.commercialAt.underlying) }
 
     public static var at: Owner { Owner(ASCII.Code.at.underlying) }
 
-    public static var atSign: Owner { Owner(ASCII.Code.atSign.underlying) }
 }
 
 extension ASCII.Namespace {
@@ -250,20 +270,34 @@ extension ASCII.Namespace {
 
 extension ASCII.Namespace {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5B in INCITS 4-1986.
     public static var leftBracket: Owner { Owner(ASCII.Code.leftBracket.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005B in ISO/IEC 10646, LEFT SQUARE BRACKET.
     public static var leftSquareBracket: Owner { Owner(ASCII.Code.leftSquareBracket.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5C in INCITS 4-1986.
     public static var reverseSlant: Owner { Owner(ASCII.Code.reverseSlant.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005C in ISO/IEC 10646, REVERSE SOLIDUS.
     public static var reverseSolidus: Owner { Owner(ASCII.Code.reverseSolidus.underlying) }
 
     public static var backslash: Owner { Owner(ASCII.Code.backslash.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x5D in INCITS 4-1986.
     public static var rightBracket: Owner { Owner(ASCII.Code.rightBracket.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005D in ISO/IEC 10646, RIGHT SQUARE BRACKET.
     public static var rightSquareBracket: Owner { Owner(ASCII.Code.rightSquareBracket.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005E in ISO/IEC 10646, CIRCUMFLEX ACCENT.
     public static var circumflexAccent: Owner { Owner(ASCII.Code.circumflexAccent.underlying) }
 
     public static var circumflex: Owner { Owner(ASCII.Code.circumflex.underlying) }
@@ -272,12 +306,18 @@ extension ASCII.Namespace {
 
     public static var underscore: Owner { Owner(ASCII.Code.underscore.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+005F in ISO/IEC 10646, LOW LINE.
     public static var lowLine: Owner { Owner(ASCII.Code.lowLine.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x60 in INCITS 4-1986.
     public static var leftSingleQuotationMark: Owner {
         Owner(ASCII.Code.leftSingleQuotationMark.underlying)
     }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+0060 in ISO/IEC 10646, GRAVE ACCENT.
     public static var graveAccent: Owner { Owner(ASCII.Code.graveAccent.underlying) }
 
     public static var backtick: Owner { Owner(ASCII.Code.backtick.underlying) }
@@ -340,14 +380,24 @@ extension ASCII.Namespace {
 
 extension ASCII.Namespace {
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x7B in INCITS 4-1986.
     public static var leftBrace: Owner { Owner(ASCII.Code.leftBrace.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007B in ISO/IEC 10646, LEFT CURLY BRACKET.
     public static var leftCurlyBracket: Owner { Owner(ASCII.Code.leftCurlyBracket.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007C in ISO/IEC 10646, VERTICAL LINE.
     public static var verticalLine: Owner { Owner(ASCII.Code.verticalLine.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of 0x7D in INCITS 4-1986.
     public static var rightBrace: Owner { Owner(ASCII.Code.rightBrace.underlying) }
 
+    // swift-linter:disable:next compound identifier
+    // REASON: the character name of U+007D in ISO/IEC 10646, RIGHT CURLY BRACKET.
     public static var rightCurlyBracket: Owner { Owner(ASCII.Code.rightCurlyBracket.underlying) }
 
     public static var tilde: Owner { Owner(ASCII.Code.tilde.underlying) }

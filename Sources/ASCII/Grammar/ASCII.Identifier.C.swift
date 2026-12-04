@@ -1,7 +1,7 @@
 #if Parser
 
     extension ASCII.Identifier {
-        public struct CStyle: Sendable {
+        public struct C: Sendable {
             @inlinable
             public init() {}
         }

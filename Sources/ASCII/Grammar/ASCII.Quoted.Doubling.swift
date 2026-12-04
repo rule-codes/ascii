@@ -7,7 +7,7 @@
             public let quote: UInt8
 
             @inlinable
-            public init(quote: UInt8 = .ascii.doubleQuote) {
+            public init(quote: UInt8 = .ascii.quotationMark) {
                 self.quote = quote
             }
         }

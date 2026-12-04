@@ -1,7 +1,7 @@
 #if Parser
 
     extension ASCII.Quoted {
-        public enum EscapeStyle: Sendable {
+        public enum Escape: Sendable {
 
             case backslash
 

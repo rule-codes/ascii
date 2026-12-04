@@ -183,13 +183,13 @@ extension ASCII.Classification {
     }
 
     @inlinable
-    public static func containsNonASCII<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
+    public static func hasNonASCII<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
     where Bytes.Element == ASCII.Code {
         bytes.contains { $0.underlying >= 0x80 }
     }
 
     @inlinable
-    public static func containsHexDigit<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
+    public static func hasHexDigit<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
     where Bytes.Element == ASCII.Code {
         bytes.contains { Self.isHexDigit($0.underlying) }
     }

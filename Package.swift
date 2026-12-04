@@ -14,17 +14,14 @@ let package = Package(
     products: [
         .library(name: "ASCII", targets: ["ASCII"]),
         .library(name: "ASCII Decimal Machine", targets: ["ASCII Decimal Machine"]),
-        .library(name: "ASCII Foundation Integration", targets: ["ASCII Foundation Integration"]),
-        .library(name: "ASCII Test Support", targets: ["ASCII Test Support"]),
         .library(name: "ASCII Parser Test Support", targets: ["ASCII Parser Test Support"]),
-        .library(name: "ASCII Serializer Test Support", targets: ["ASCII Serializer Test Support"]),
     ],
     traits: [
         .trait(name: "Coder", description: "Absorbed Coder integration", enabledTraits: ["Parser"]),
         .trait(name: "Parser", description: "Absorbed Parser integration"),
         .trait(name: "Serializer", description: "Absorbed Serializer integration"),
         .trait(
-            name: "ASCIIDecimalMachine",
+            name: "Binary",
             description: "ASCII Decimal Machine and the binary parser machine only it needs"
         ),
     ],
@@ -40,7 +37,7 @@ let package = Package(
             branch: "main",
             traits: [
                 .trait(name: "Serializer", condition: .when(traits: ["Serializer"])),
-                .trait(name: "Parser", condition: .when(traits: ["ASCIIDecimalMachine"])),
+                .trait(name: "Parser", condition: .when(traits: ["Binary"])),
             ]
         ),
         .package(url: "https://github.com/rule-codes/checkpoint", branch: "main"),
@@ -104,28 +101,11 @@ let package = Package(
             ],
             path: "Sources/ASCII"
         ),
-
-        .target(
-            name: "ASCII Foundation Integration",
-            dependencies: [
-                .target(name: "ASCII")
-            ],
-            path: "Sources/ASCII Foundation Integration"
-        ),
-        .target(
-            name: "ASCII Test Support",
-            dependencies: [
-                .target(name: "ASCII")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "ASCII Tests",
             dependencies: [
                 .target(name: "ASCII"),
                 .product(name: "Byte", package: "byte"),
-                .target(name: "ASCII Test Support"),
-                .target(name: "ASCII Foundation Integration"),
             ],
             path: "Tests/ASCII Tests"
         ),
@@ -203,9 +183,7 @@ let package = Package(
         .target(
             name: "ASCII Parser Test Support",
             dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
+                .target(name: "ASCII")
             ],
             path: "Tests/Absorbed/swift-ascii-parser/Support"
         ),
@@ -249,11 +227,6 @@ let package = Package(
                 .product(name: "Serializer", package: "serializer"),
             ],
             path: "Tests/Absorbed/swift-ascii-serializer/Serializable ASCII Tests"
-        ),
-        .target(
-            name: "ASCII Serializer Test Support",
-            dependencies: [.target(name: "ASCII")],
-            path: "Tests/Absorbed/swift-ascii-serializer/Support"
         ),
         .testTarget(
             name: "Absorbed swift-ascii-coder ASCII Decimal Coder Tests",
