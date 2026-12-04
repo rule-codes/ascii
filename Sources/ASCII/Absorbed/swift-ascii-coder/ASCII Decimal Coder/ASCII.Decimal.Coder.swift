@@ -57,11 +57,13 @@
             switch parser.count {
             case .greedy:
                 padding = 0
+
             case .exactly(let count):
                 guard count >= 0 else { throw .invalidCount(count) }
                 guard count > 0 else { throw .insufficientDigits }
                 guard digits <= count else { throw .overflow }
                 padding = count - digits
+
             case .atMost(let count):
                 guard count >= 0 else { throw .invalidCount(count) }
                 guard count > 0 else { throw .noDigits }

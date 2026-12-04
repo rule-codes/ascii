@@ -30,6 +30,7 @@
             let limit: Int?
             switch count {
             case .greedy: limit = nil
+
             case .exactly(let n), .atMost(let n):
                 guard n >= 0 else { throw .invalidCount(n) }
                 limit = n
@@ -44,12 +45,14 @@
                 if let byte = input.next() {
                     switch byte.bitPattern {
                     case 0x2B: break
+
                     case 0x2D:
                         guard T.isSigned else {
                             input.seek(to: start)
                             throw .invalidSign
                         }
                         negative = true
+
                     default: input.seek(to: mark)
                     }
                 } else {
@@ -86,6 +89,7 @@
                     input.seek(to: start)
                     throw .insufficientDigits
                 }
+
             case .greedy, .atMost:
                 guard consumed > 0 else {
                     input.seek(to: start)
