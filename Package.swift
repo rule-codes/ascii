@@ -78,7 +78,7 @@ let package = Package(
             dependencies: [
                 .target(name: "ASCII"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Binary Machine", package: "binary", condition: .when(traits: ["ASCIIDecimalMachine"])),
+                .product(name: "Binary Machine", package: "binary"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
@@ -87,7 +87,7 @@ let package = Package(
             dependencies: [
                 .target(name: "ASCII Decimal Machine"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Binary Machine", package: "binary", condition: .when(traits: ["ASCIIDecimalMachine"])),
+                .product(name: "Binary Machine", package: "binary"),
             ]
         ),
         .target(
