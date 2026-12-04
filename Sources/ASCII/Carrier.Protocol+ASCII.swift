@@ -108,9 +108,9 @@ extension ASCII.Namespace {
     // REASON: the character name of U+0022 in ISO/IEC 10646, QUOTATION MARK.
     public static var quotationMark: Owner { Owner(ASCII.Code.quotationMark.underlying) }
 
+    @available(*, deprecated, renamed: "quotationMark")
     // swift-linter:disable:next compound identifier
     // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    @available(*, deprecated, renamed: "quotationMark")
     public static var doubleQuote: Owner { quotationMark }
 
     public static var dquote: Owner { Owner(ASCII.Code.dquote.underlying) }
@@ -159,9 +159,9 @@ extension ASCII.Namespace {
 
     public static var slash: Owner { Owner(ASCII.Code.slash.underlying) }
 
+    @available(*, deprecated, renamed: "slash")
     // swift-linter:disable:next compound identifier
     // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    @available(*, deprecated, renamed: "slash")
     public static var forwardSlash: Owner { slash }
 
 }
@@ -199,9 +199,9 @@ extension ASCII.Namespace {
     // REASON: the character name of U+003C in ISO/IEC 10646, LESS-THAN SIGN.
     public static var lessThanSign: Owner { Owner(ASCII.Code.lessThanSign.underlying) }
 
+    @available(*, deprecated, renamed: "lessThanSign")
     // swift-linter:disable:next compound identifier
     // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    @available(*, deprecated, renamed: "lessThanSign")
     public static var lessThan: Owner { lessThanSign }
 
     public static var lt: Owner { Owner(ASCII.Code.lt.underlying) }
@@ -214,9 +214,9 @@ extension ASCII.Namespace {
     // REASON: the character name of U+003E in ISO/IEC 10646, GREATER-THAN SIGN.
     public static var greaterThanSign: Owner { Owner(ASCII.Code.greaterThanSign.underlying) }
 
+    @available(*, deprecated, renamed: "greaterThanSign")
     // swift-linter:disable:next compound identifier
     // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    @available(*, deprecated, renamed: "greaterThanSign")
     public static var greaterThan: Owner { greaterThanSign }
 
     public static var gt: Owner { Owner(ASCII.Code.gt.underlying) }
@@ -229,9 +229,9 @@ extension ASCII.Namespace {
     // REASON: the character name of U+0040 in ISO/IEC 10646, COMMERCIAL AT.
     public static var commercialAt: Owner { Owner(ASCII.Code.commercialAt.underlying) }
 
+    @available(*, deprecated, renamed: "commercialAt")
     // swift-linter:disable:next compound identifier
     // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    @available(*, deprecated, renamed: "commercialAt")
     public static var atSign: Owner { commercialAt }
 
     public static var at: Owner { Owner(ASCII.Code.at.underlying) }

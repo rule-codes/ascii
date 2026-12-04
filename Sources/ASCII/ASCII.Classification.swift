@@ -188,10 +188,10 @@ extension ASCII.Classification {
         bytes.contains { $0.underlying >= 0x80 }
     }
 
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
     @available(*, deprecated, renamed: "hasNonASCII(_:)")
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
     public static func containsNonASCII<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
     where Bytes.Element == ASCII.Code {
         hasNonASCII(bytes)
@@ -203,10 +203,10 @@ extension ASCII.Classification {
         bytes.contains { Self.isHexDigit($0.underlying) }
     }
 
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
     @available(*, deprecated, renamed: "hasHexDigit(_:)")
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
     public static func containsHexDigit<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
     where Bytes.Element == ASCII.Code {
         hasHexDigit(bytes)

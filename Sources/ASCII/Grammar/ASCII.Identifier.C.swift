@@ -8,8 +8,6 @@
     }
 
     extension ASCII.Identifier {
-        // swift-linter:disable:next compound type name
-        // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
         @available(*, deprecated, renamed: "ASCII.Identifier.C")
         public typealias CStyle = ASCII.Identifier.C
     }
