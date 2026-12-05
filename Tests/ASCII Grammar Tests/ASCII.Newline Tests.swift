@@ -61,7 +61,7 @@
             let parser = ASCII.Newline.LF()
             var input = "abc"[...].utf8
 
-            #expect(throws: Match.Error.self) {
+            #expect(throws: Parser.Match.Error.self) {
                 try parser.parse(&input)
             }
         }

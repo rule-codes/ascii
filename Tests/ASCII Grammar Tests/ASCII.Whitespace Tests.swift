@@ -61,7 +61,7 @@
             let parser = ASCII.Whitespace.Horizontal()
             var input = "abc"[...].utf8
 
-            #expect(throws: Constraint.Error.self) {
+            #expect(throws: Parser.Constraint.Error.self) {
                 try parser.parse(&input)
             }
         }

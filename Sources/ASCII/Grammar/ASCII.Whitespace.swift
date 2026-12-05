@@ -10,7 +10,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Int
-        public typealias Failure = Constraint.Error
+        public typealias Failure = Parser.Constraint.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
@@ -35,7 +35,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Int
-        public typealias Failure = Constraint.Error
+        public typealias Failure = Parser.Constraint.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
@@ -69,7 +69,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Int
-        public typealias Failure = Constraint.Error
+        public typealias Failure = Parser.Constraint.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {

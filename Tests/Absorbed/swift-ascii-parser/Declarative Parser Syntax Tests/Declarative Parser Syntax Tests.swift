@@ -84,9 +84,9 @@
         typealias Failure = Network.Endpoint.Error
 
         var body: some Parsing<Input, Output, Failure> {
-            Parser::Parser {
+            Parser::Parser.Witness {
                 ASCII.Decimal.Parser<_, UInt16>()
-                Parser::ConsumingLiteral<Input>([Byte](utf8: ":"))
+                Parser.Literal<Input>([Byte](utf8: ":"))
                 ASCII.Decimal.Parser<_, UInt16>()
             }
             .map { pair in Network.Endpoint(host: pair.0, port: pair.1) }
@@ -111,11 +111,11 @@
         typealias Failure = Geometry.Point.Error
 
         var body: some Parsing<Input, Output, Failure> {
-            Parser::Parser {
+            Parser::Parser.Witness {
                 ASCII.Decimal.Parser<_, UInt16>()
-                Parser::ConsumingLiteral<Input>([Byte](utf8: ","))
+                Parser.Literal<Input>([Byte](utf8: ","))
                 ASCII.Decimal.Parser<_, UInt16>()
-                Parser::ConsumingLiteral<Input>([Byte](utf8: ","))
+                Parser.Literal<Input>([Byte](utf8: ","))
                 ASCII.Decimal.Parser<_, UInt16>()
             }
             .map { pair in Geometry.Point(x: pair.0, y: pair.1, z: pair.2) }
@@ -151,9 +151,9 @@
         typealias Failure = Measurement.Range.Error
 
         var body: some Parsing<Input, Output, Failure> {
-            Parser::Parser {
+            Parser::Parser.Witness {
                 ASCII.Decimal.Parser<_, UInt32>()
-                Parser::ConsumingLiteral<Input>([Byte](utf8: "-"))
+                Parser.Literal<Input>([Byte](utf8: "-"))
                 ASCII.Decimal.Parser<_, UInt32>()
             }
             .map { pair in Measurement.Range(lower: pair.0, upper: pair.1) }
@@ -195,9 +195,9 @@
         typealias Failure = Weighted.Endpoint.Error
 
         var body: some Parsing<Input, Output, Failure> {
-            Parser::Parser {
+            Parser::Parser.Witness {
                 Network.Endpoint.Parser<Input>()
-                Parser::ConsumingLiteral<Input>([Byte](utf8: "/"))
+                Parser.Literal<Input>([Byte](utf8: "/"))
                 ASCII.Decimal.Parser<_, UInt16>()
             }
             .map { pair in Weighted.Endpoint(endpoint: pair.0, weight: pair.1) }

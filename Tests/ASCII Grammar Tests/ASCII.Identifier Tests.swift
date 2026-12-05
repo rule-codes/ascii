@@ -61,7 +61,7 @@
             let parser = ASCII.Identifier.C()
             var input = "123abc"[...].utf8
 
-            #expect(throws: Match.Error.self) {
+            #expect(throws: Parser.Match.Error.self) {
                 try parser.parse(&input)
             }
         }
@@ -71,7 +71,7 @@
             let parser = ASCII.Identifier.C()
             var input = ""[...].utf8
 
-            #expect(throws: Match.Error.self) {
+            #expect(throws: Parser.Match.Error.self) {
                 try parser.parse(&input)
             }
         }

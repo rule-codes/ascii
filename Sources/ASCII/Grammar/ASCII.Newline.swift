@@ -10,7 +10,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Void
-        public typealias Failure = Match.Error
+        public typealias Failure = Parser.Match.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {
@@ -25,7 +25,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Void
-        public typealias Failure = Match.Error
+        public typealias Failure = Parser.Match.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {
@@ -40,7 +40,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Void
-        public typealias Failure = Match.Error
+        public typealias Failure = Parser.Match.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {
@@ -64,7 +64,7 @@
 
         public typealias Input = Substring.UTF8View
         public typealias Output = Void
-        public typealias Failure = Match.Error
+        public typealias Failure = Parser.Match.Error
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {

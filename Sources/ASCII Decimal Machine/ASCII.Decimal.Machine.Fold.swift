@@ -1,7 +1,7 @@
 #if Binary
     internal import ASCII
     import Binary
-    internal import Binary_Machine
+    internal import Binary_Parser
 
     extension ASCII.Decimal.Machine {
 

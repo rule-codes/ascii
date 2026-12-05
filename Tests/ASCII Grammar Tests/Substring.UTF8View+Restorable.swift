@@ -3,7 +3,7 @@
     import ASCII
     import Parser
 
-    extension Substring.UTF8View: @retroactive Restorable {
+    extension Substring.UTF8View: @retroactive Checkpoint.`Protocol` {
 
         public struct Mark: Equatable {
             let view: Substring.UTF8View
