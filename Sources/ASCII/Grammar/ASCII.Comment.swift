@@ -72,9 +72,7 @@
                             input.removeFirst()
                         }
                     }
-                }
-
-                else if nestable && matches(openBytes, in: input) {
+                } else if nestable && matches(openBytes, in: input) {
                     depth += 1
                     for byte in openBytes {
                         content.append(byte)

@@ -1,8 +1,3 @@
-extension ASCII {
-
-    public enum Line {}
-}
-
 extension ASCII.Line {
 
     public enum Ending {

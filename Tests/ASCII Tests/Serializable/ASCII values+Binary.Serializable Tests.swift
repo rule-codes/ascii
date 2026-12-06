@@ -4,13 +4,13 @@
     import Testing
 
     private struct Token: Sendable, Codable {
-        let rawValue: String
+        let spelling: String
 
         internal init(
             __unchecked: Void,
-            rawValue: String
+            spelling: String
         ) {
-            self.rawValue = rawValue
+            self.spelling = spelling
         }
 
         public init(
@@ -28,7 +28,7 @@
 
             self.init(
                 __unchecked: (),
-                rawValue: value
+                spelling: value
             )
         }
     }
@@ -43,7 +43,7 @@
     extension Token: Binary.Serializable {
         static func serialize<Buffer>(_ token: Self, into buffer: inout Buffer)
         where Buffer: RangeReplaceableCollection, Buffer.Element == Byte {
-            buffer.append(contentsOf: token.rawValue.utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: token.spelling.utf8.map(Byte.init(bitPattern:)))
         }
     }
 
@@ -62,18 +62,13 @@
     extension Token: ExpressibleByStringLiteral {
         init(stringLiteral value: String) {
 
-            self.init(__unchecked: (), rawValue: value)
+            self.init(__unchecked: (), spelling: value)
         }
     }
 
     private struct DelimitedMessage: Sendable, Codable {
         let parts: [String]
         let delimiter: Byte
-
-        init(__unchecked: Void, parts: [String], delimiter: Byte) {
-            self.parts = parts
-            self.delimiter = delimiter
-        }
     }
 
     extension DelimitedMessage {
@@ -130,7 +125,7 @@
 
             parts.append(String(decoding: current, as: UTF8.self))
 
-            self.init(__unchecked: (), parts: parts, delimiter: delimiter)
+            self.init(parts: parts, delimiter: delimiter)
         }
     }
 
@@ -147,21 +142,21 @@
                 let bytes: [Byte] = "hello-world".utf8.map(Byte.init(bitPattern:))
                 let token: Token = try .init(ascii: bytes)
 
-                #expect(token.rawValue == "hello-world")
+                #expect(token.spelling == "hello-world")
             }
 
             @Test
             func `An ASCII string initializes a token`() throws {
                 let token: Token = try .init("my-token")
 
-                #expect(token.rawValue == "my-token")
+                #expect(token.spelling == "my-token")
             }
 
             @Test
             func `A string literal initializes a token`() {
                 let token: Token = "literal-token"
 
-                #expect(token.rawValue == "literal-token")
+                #expect(token.spelling == "literal-token")
             }
 
             @Test
@@ -253,7 +248,6 @@
             @Test
             func `Nominal values serialize to their ASCII bytes`() throws {
                 let message = DelimitedMessage(
-                    __unchecked: (),
                     parts: ["hello", "world"],
                     delimiter: ASCII.Code.hyphen.byte
                 )
@@ -278,7 +272,6 @@
             @Test
             func `A message serializes to its delimited string`() throws {
                 let message = DelimitedMessage(
-                    __unchecked: (),
                     parts: ["a", "b", "c"],
                     delimiter: ASCII.Code.semicolon.byte
                 )
@@ -301,9 +294,9 @@
             func `Message construction accepts an explicit delimiter`() {
 
                 let bytes: [Byte] = "a,b,c".utf8.map(Byte.init(bitPattern:))
-                let message = try? DelimitedMessage(ascii: bytes, delimiter: ASCII.Code.comma.byte)
-
-                #expect(message != nil)
+                #expect(throws: Never.self) {
+                    try DelimitedMessage(ascii: bytes, delimiter: ASCII.Code.comma.byte)
+                }
             }
         }
     }
@@ -317,7 +310,6 @@
             func `The message value determines its serialized delimiter`() throws {
 
                 let message = DelimitedMessage(
-                    __unchecked: (),
                     parts: ["x", "y"],
                     delimiter: ASCII.Code.comma.byte
                 )
@@ -371,7 +363,6 @@
             @Test
             func `Delimited messages serialize through their binary conformance`() {
                 let message = DelimitedMessage(
-                    __unchecked: (),
                     parts: ["a", "b", "c"],
                     delimiter: ASCII.Code.comma.byte
                 )
@@ -428,7 +419,6 @@
                 let token1: Token = try .init("first")
                 let token2: Token = try .init("second")
                 let message = DelimitedMessage(
-                    __unchecked: (),
                     parts: ["a", "b"],
                     delimiter: ASCII.Code.colon.byte
                 )
@@ -629,7 +619,11 @@
         var rawValue: String { String(self) }
 
         init?(rawValue: String) {
-            try? self.init(rawValue)
+            do {
+                try self.init(rawValue)
+            } catch {
+                return nil
+            }
         }
     }
 

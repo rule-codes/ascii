@@ -300,7 +300,7 @@
 
                 var bytes: [UInt8] = []
                 bytes.reserveCapacity(i)
-                (0..<i).forEach { j in bytes.append(span[j].bitPattern) }
+                for j in (0..<i) { bytes.append(span[j].bitPattern) }
                 let str = Swift.String(decoding: bytes, as: Swift.UTF8.self)
                 return try slowPath(string: str)
             }

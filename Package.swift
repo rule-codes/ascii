@@ -105,160 +105,32 @@ let package = Package(
             name: "ASCII Tests",
             dependencies: [
                 .target(name: "ASCII"),
+                .target(name: "ASCII Parser Test Support"),
+                .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),
-            ],
-            path: "Tests/ASCII Tests"
-        ),
-        .testTarget(
-            name: "ASCII Grammar Tests",
-            dependencies: [
-                .target(name: "ASCII"),
+                .product(name: "Carrier", package: "carrier"),
                 .product(name: "Checkpoint", package: "checkpoint"),
-                .product(name: "Parser", package: "parser"),
-            ]
-        ),
-        .testTarget(
-            name: "Consolidated ASCII Carrier Tests",
-            dependencies: [
-                .target(name: "ASCII"), .product(name: "Carrier", package: "carrier"),
-            ],
-            path: "Tests/Consolidated swift-ascii-carrier"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-parser ASCII Binary Parser Tests",
-            dependencies: [
-                .target(name: "ASCII"), .target(name: "ASCII Parser Test Support"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-parser/ASCII Binary Parser Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-parser ASCII Decimal Parser Tests",
-            dependencies: [
-                .target(name: "ASCII"), .target(name: "ASCII Parser Test Support"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-parser/ASCII Decimal Parser Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-parser ASCII Hexadecimal Parser Tests",
-            dependencies: [
-                .target(name: "ASCII"), .target(name: "ASCII Parser Test Support"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-parser/ASCII Hexadecimal Parser Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-parser ASCII Octal Parser Tests",
-            dependencies: [
-                .target(name: "ASCII"), .target(name: "ASCII Parser Test Support"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-parser/ASCII Octal Parser Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-parser ASCII Parser Standard Library Integration Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Byte", package: "byte"),
-            ],
-            path:
-                "Tests/Absorbed/swift-ascii-parser/ASCII Parser Standard Library Integration Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-parser Declarative Parser Syntax Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Byte", package: "byte"),
+                .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Either", package: "either"),
+                .product(name: "Map", package: "map"),
                 .product(name: "Parser", package: "parser"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-parser/Declarative Parser Syntax Tests"
+                .product(name: "Serializer", package: "serializer"),
+                .product(name: "Tagged", package: "tagged"),
+            ]
         ),
         .target(
             name: "ASCII Parser Test Support",
             dependencies: [
                 .target(name: "ASCII")
             ],
-            path: "Tests/Absorbed/swift-ascii-parser/Support"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-serializer ASCII Binary Serializer Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Serializer", package: "serializer"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-serializer/ASCII Binary Serializer Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-serializer ASCII Decimal Serializer Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Serializer", package: "serializer"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-serializer/ASCII Decimal Serializer Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-serializer ASCII Hexadecimal Serializer Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Serializer", package: "serializer"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-serializer/ASCII Hexadecimal Serializer Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-serializer ASCII Octal Serializer Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Serializer", package: "serializer"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-serializer/ASCII Octal Serializer Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-serializer Serializable ASCII Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Binary", package: "binary"),
-                .product(name: "Serializer", package: "serializer"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-serializer/Serializable ASCII Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-ascii-coder ASCII Decimal Coder Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Cursor", package: "cursor"),
-                .product(name: "Parser", package: "parser"),
-                .product(name: "Serializer", package: "serializer"),
-            ],
-            path: "Tests/Absorbed/swift-ascii-coder/ASCII Decimal Coder Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-carrier-coder Carrier Coder Tests",
-            dependencies: [
-                .target(name: "ASCII"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Carrier", package: "carrier"),
-                .product(name: "Coder", package: "coder"),
-                .product(name: "Cursor", package: "cursor"), .product(name: "Map", package: "map"),
-                .product(name: "Parser", package: "parser"),
-                .product(name: "Serializer", package: "serializer"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Absorbed/swift-carrier-coder/Carrier Coder Tests"
+            path: "Tests/ASCII Parser Test Support"
         ),
     ],
     swiftLanguageModes: [.v6]
 )
 
-for target in package.targets where ![.system, .binary, .plugin].contains(target.type) {
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
     target.swiftSettings =
         (target.swiftSettings ?? []) + [
             .strictMemorySafety(),

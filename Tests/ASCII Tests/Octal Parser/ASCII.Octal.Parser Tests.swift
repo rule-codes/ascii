@@ -422,7 +422,7 @@
 
     extension `ASCII.Octal.Parser Tests`.`Count Policy` {
         @Test(arguments: [-1, Int.min])
-        func negativeLimitsRejectBeforeConsumingInput(_ limit: Int) {
+        func `negative limits reject before consuming input`(_ limit: Int) {
             let original = [Byte](utf8: "xx-11!").dropFirst(2)
             for count in [ASCII.Digits.Count.exactly(limit), .atMost(limit)] {
                 var input = original

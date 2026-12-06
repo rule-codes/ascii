@@ -4,22 +4,11 @@
     package import Cursor
     internal import Iterator
 
-    package enum IntegerParsing {
+    extension ASCII {
+        package enum Integer {}
     }
 
-    extension IntegerParsing {
-        package enum Radix: Int {
-            case binary = 2
-            case octal = 8
-            case decimal = 10
-            case hexadecimal = 16
-        }
-
-        package enum Error: Swift.Error {
-            case noDigits, overflow, insufficientDigits, invalidSign
-            case invalidCount(Int)
-        }
-
+    extension ASCII.Integer {
         package static func parse<Input: Cursor.`Protocol`, T: FixedWidthInteger>(
             _ input: inout Input,
             as: T.Type,

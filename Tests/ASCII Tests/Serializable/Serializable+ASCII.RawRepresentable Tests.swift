@@ -34,10 +34,10 @@
 
         @Test
         func `The default output preserves the string raw value`() {
-            let value = Command.ok
+            let command = Command.ok
 
-            let expected = value.rawValue.utf8.map { ASCII.Code($0) }
-            #expect(value.codes == expected)
+            let expected = command.rawValue.utf8.map { ASCII.Code($0) }
+            #expect(command.codes == expected)
         }
     }
 
@@ -74,7 +74,7 @@
         func `The default output preserves the byte raw value`() {
             let value = Frame(rawValue: [0x3E, 0x4F, 0x4B].map(Byte.init(bitPattern:)))
 
-            let expected = value.rawValue.map { ASCII.Code(unchecked: $0) }
+            let expected: [ASCII.Code] = [0x3E, 0x4F, 0x4B]
             #expect(value.codes == expected)
         }
     }

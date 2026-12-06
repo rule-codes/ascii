@@ -26,7 +26,7 @@ extension ASCII.Classification {
     internal static let _classTable: [UInt8] = {
         var table = [UInt8](repeating: 0, count: 128)
 
-        (0x00...0x1F).forEach { i in
+        for i in (0x00...0x1F) {
             table[i] = _control
         }
 
@@ -37,27 +37,27 @@ extension ASCII.Classification {
         table[0x0D] |= _whitespace
         table[0x20] = _whitespace | _printable
 
-        (0x21...0x7E).forEach { i in
+        for i in (0x21...0x7E) {
             table[i] |= _printable
         }
 
-        (0x30...0x39).forEach { i in
+        for i in (0x30...0x39) {
             table[i] |= _digit
         }
 
-        (0x41...0x5A).forEach { i in
+        for i in (0x41...0x5A) {
             table[i] |= _upper
         }
 
-        (0x61...0x7A).forEach { i in
+        for i in (0x61...0x7A) {
             table[i] |= _lower
         }
 
-        (0x41...0x46).forEach { i in
+        for i in (0x41...0x46) {
             table[i] |= _hexUpper
         }
 
-        (0x61...0x66).forEach { i in
+        for i in (0x61...0x66) {
             table[i] |= _hexLower
         }
 

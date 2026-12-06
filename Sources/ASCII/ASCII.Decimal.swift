@@ -68,12 +68,13 @@ extension ASCII.Decimal {
         withUnsafeTemporaryAllocation(of: UInt8.self, capacity: capacity) { scratch in
 
             while n > 0 {
-                unsafe (scratch[count] = ASCII.Character.Graphic.`0` + UInt8(n % 10))
+                let digit = ASCII.Character.Graphic.`0` + UInt8(n % 10)
+                unsafe scratch[count] = digit
                 n /= 10
                 count += 1
             }
 
-            (0..<count).reversed().forEach { i in
+            for i in (0..<count).reversed() {
                 unsafe append(scratch[i])
             }
         }

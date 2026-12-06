@@ -31,8 +31,8 @@
         public typealias Body = Never
 
         public func parse(_ input: inout Input) throws(Failure) -> T {
-            do throws(IntegerParsing.Error) {
-                return try IntegerParsing.parse(
+            do throws(ASCII.Integer.Error) {
+                return try ASCII.Integer.parse(
                     &input,
                     as: T.self,
                     radix: .decimal,
