@@ -242,11 +242,6 @@ extension ASCII.Code {
     // REASON: the character name of U+0022 in ISO/IEC 10646, QUOTATION MARK.
     public static var quotationMark: ASCII.Code { ASCII.Code(0x22) }
 
-    @available(*, deprecated, renamed: "quotationMark")
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    public static var doubleQuote: ASCII.Code { quotationMark }
-
     public static var dquote: ASCII.Code { ASCII.Code(0x22) }
 
     // swift-linter:disable:next compound identifier
@@ -293,11 +288,6 @@ extension ASCII.Code {
 
     public static var slash: ASCII.Code { ASCII.Code(0x2F) }
 
-    @available(*, deprecated, renamed: "slash")
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    public static var forwardSlash: ASCII.Code { slash }
-
 }
 
 extension ASCII.Code {
@@ -333,11 +323,6 @@ extension ASCII.Code {
     // REASON: the character name of U+003C in ISO/IEC 10646, LESS-THAN SIGN.
     public static var lessThanSign: ASCII.Code { ASCII.Code(0x3C) }
 
-    @available(*, deprecated, renamed: "lessThanSign")
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    public static var lessThan: ASCII.Code { lessThanSign }
-
     public static var lt: ASCII.Code { ASCII.Code(0x3C) }
 
     // swift-linter:disable:next compound identifier
@@ -348,11 +333,6 @@ extension ASCII.Code {
     // REASON: the character name of U+003E in ISO/IEC 10646, GREATER-THAN SIGN.
     public static var greaterThanSign: ASCII.Code { ASCII.Code(0x3E) }
 
-    @available(*, deprecated, renamed: "greaterThanSign")
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    public static var greaterThan: ASCII.Code { greaterThanSign }
-
     public static var gt: ASCII.Code { ASCII.Code(0x3E) }
 
     // swift-linter:disable:next compound identifier
@@ -362,11 +342,6 @@ extension ASCII.Code {
     // swift-linter:disable:next compound identifier
     // REASON: the character name of U+0040 in ISO/IEC 10646, COMMERCIAL AT.
     public static var commercialAt: ASCII.Code { ASCII.Code(0x40) }
-
-    @available(*, deprecated, renamed: "commercialAt")
-    // swift-linter:disable:next compound identifier
-    // REASON: a forwarder that keeps the old name for one landing (rule-codes/Issues#100).
-    public static var atSign: ASCII.Code { commercialAt }
 
     public static var at: ASCII.Code { ASCII.Code(0x40) }
 

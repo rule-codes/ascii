@@ -6,8 +6,3 @@ extension ASCII {
         case lower
     }
 }
-
-extension Swift.Character {
-    @available(*, deprecated, renamed: "ASCII.Case")
-    public typealias Case = ASCII::ASCII.Case
-}

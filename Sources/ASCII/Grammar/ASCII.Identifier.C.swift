@@ -7,8 +7,4 @@
         }
     }
 
-    extension ASCII.Identifier {
-        @available(*, deprecated, renamed: "ASCII.Identifier.C")
-        public typealias CStyle = ASCII.Identifier.C
-    }
 #endif

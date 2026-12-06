@@ -11,8 +11,4 @@
         }
     }
 
-    extension ASCII.Quoted {
-        @available(*, deprecated, renamed: "ASCII.Quoted.Escape")
-        public typealias EscapeStyle = ASCII.Quoted.Escape
-    }
 #endif
