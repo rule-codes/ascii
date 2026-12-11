@@ -10,7 +10,6 @@ extension Carrier.`Protocol` where Underlying == UInt8 {
 
 extension ASCII {
 
-    @frozen
     public enum Namespace<Owner: Carrier.`Protocol`> where Owner.Underlying == UInt8 {}
 }
 
