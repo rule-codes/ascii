@@ -22,7 +22,7 @@
 
                 var buffer: [Byte] = []
                 try coder.serialize(Limit(42), into: &buffer)
-                #expect(buffer == "42")
+                #expect(buffer == [Byte](utf8: "42"))
 
                 var input = buffer[...]
                 #expect(try coder.parse(&input) == Limit(42))
@@ -35,7 +35,7 @@
 
                 var buffer: [Byte] = []
                 try coder.serialize(Celsius(-7), into: &buffer)
-                #expect(buffer == "-7")
+                #expect(buffer == [Byte](utf8: "-7"))
 
                 var input = buffer[...]
                 #expect(try coder.parse(&input) == Celsius(-7))
@@ -44,7 +44,7 @@
             @Test
             func `the represented coder reports the underlying failure`() {
                 let coder = decimal.map(representing: Limit.self)
-                var input: ArraySlice<Byte> = "x"
+                var input = [Byte](utf8: "x")[...]
                 #expect(throws: ASCII.Decimal.Error.self) {
                     try coder.parse(&input)
                 }
