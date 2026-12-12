@@ -1,14 +1,16 @@
 #if Parser
     import Byte
-    internal import Checkpoint
-    package import Cursor
-    internal import Iterator
+    public import Checkpoint
+    public import Cursor
+    public import Iterator
 
     extension ASCII {
+        @usableFromInline
         package enum Integer {}
     }
 
     extension ASCII.Integer {
+        @inlinable
         package static func parse<Input: Cursor.`Protocol`, T: FixedWidthInteger>(
             _ input: inout Input,
             as: T.Type,
@@ -88,7 +90,8 @@
             return result
         }
 
-        private static func digit(_ byte: UInt8) -> Int? {
+        @inlinable
+        static func digit(_ byte: UInt8) -> Int? {
             switch byte {
             case 0x30...0x39: Int(byte - 0x30)
             case 0x41...0x46: Int(byte - 0x37)

@@ -30,6 +30,7 @@
 
         public typealias Body = Never
 
+        @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> T {
             do throws(ASCII.Integer.Error) {
                 return try ASCII.Integer.parse(
