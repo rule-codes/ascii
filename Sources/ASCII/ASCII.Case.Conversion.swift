@@ -58,11 +58,28 @@ extension ASCII {
 
     @inlinable
     public static func convert<S: StringProtocol>(_ string: S, to case: ASCII.Case) -> S {
-
-        let convertedCodes = convert(
-            string.utf8.map { Self.Code(unchecked: Byte(bitPattern: $0)) },
-            to: `case`
-        )
-        return S(decoding: convertedCodes.map { $0.byte.bitPattern }, as: UTF8.self)
+        let bytes = string.utf8
+        var result = ""
+        result.reserveCapacity(bytes.count)
+        var start = bytes.startIndex
+        var index = start
+        while index != bytes.endIndex {
+            let byte = bytes[index]
+            let converted: UInt8
+            switch `case` {
+            case .upper: converted = (byte &- 0x61) < 26 ? byte &- 0x20 : byte
+            case .lower: converted = (byte &- 0x41) < 26 ? byte &+ 0x20 : byte
+            }
+            let next = bytes.index(after: index)
+            if converted != byte {
+                result.append(contentsOf: string[start..<index])
+                result.append(Swift.Character(Unicode.Scalar(converted)))
+                start = next
+            }
+            index = next
+        }
+        result.append(contentsOf: string[start..<bytes.endIndex])
+        if let same = result as? S { return same }
+        return S(decoding: result.utf8, as: UTF8.self)
     }
 }
