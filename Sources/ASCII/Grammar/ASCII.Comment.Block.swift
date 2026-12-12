@@ -4,10 +4,10 @@
         public struct Block: Sendable {
 
             @usableFromInline
-            let openBytes: [UInt8]
+            let open: StaticString
 
             @usableFromInline
-            let closeBytes: [UInt8]
+            let close: StaticString
 
             public let nestable: Bool
 
@@ -17,8 +17,8 @@
                 close: StaticString = "*/",
                 nestable: Bool = false
             ) {
-                self.openBytes = open.withUTF8Buffer { unsafe [UInt8]($0) }
-                self.closeBytes = close.withUTF8Buffer { unsafe [UInt8]($0) }
+                self.open = open
+                self.close = close
                 self.nestable = nestable
             }
         }

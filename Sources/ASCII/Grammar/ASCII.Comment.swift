@@ -15,14 +15,9 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            var inputCopy = input
-            for expected in prefixBytes {
-                guard inputCopy.first == expected else {
-                    throw .predicateFailed(description: "line comment prefix")
-                }
-                inputCopy.removeFirst()
+            guard ASCII.Comment.consume(prefix, from: &input) else {
+                throw .predicateFailed(description: "line comment prefix")
             }
-            input = inputCopy
 
             var content: [UInt8] = []
             while let byte = input.first, byte != .ascii.lf, byte != .ascii.cr {
@@ -43,41 +38,24 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            var inputCopy = input
-            for expected in openBytes {
-                guard inputCopy.first == expected else {
-                    throw .missingOpen
-                }
-                inputCopy.removeFirst()
+            guard ASCII.Comment.consume(open, from: &input) else {
+                throw .missingOpen
             }
-            input = inputCopy
 
             var content: [UInt8] = []
             var depth = 1
 
             while !input.isEmpty {
 
-                if matches(closeBytes, in: input) {
+                if ASCII.Comment.consume(close, from: &input) {
                     depth -= 1
                     if depth == 0 {
-
-                        for _ in closeBytes {
-                            input.removeFirst()
-                        }
                         return String(decoding: content, as: UTF8.self)
-                    } else {
-
-                        for byte in closeBytes {
-                            content.append(byte)
-                            input.removeFirst()
-                        }
                     }
-                } else if nestable && matches(openBytes, in: input) {
+                    ASCII.Comment.append(close, to: &content)
+                } else if nestable && ASCII.Comment.consume(open, from: &input) {
                     depth += 1
-                    for byte in openBytes {
-                        content.append(byte)
-                        input.removeFirst()
-                    }
+                    ASCII.Comment.append(open, to: &content)
                 } else {
                     guard let byte = input.first else {
                         preconditionFailure("input is non-empty inside the scanning loop")
@@ -89,15 +67,28 @@
 
             throw .unterminatedComment
         }
+    }
+
+    extension ASCII.Comment {
 
         @inlinable
-        package func matches(_ bytes: [UInt8], in input: Input) -> Bool {
-            var check = input
-            for expected in bytes {
-                guard check.first == expected else { return false }
-                check.removeFirst()
+        package static func consume(_ text: StaticString, from input: inout Substring.UTF8View) -> Bool {
+            text.withUTF8Buffer { bytes in
+                var check = input
+                for unsafe expected in unsafe bytes {
+                    guard check.first == expected else { return false }
+                    check.removeFirst()
+                }
+                input = check
+                return true
             }
-            return true
+        }
+
+        @inlinable
+        package static func append(_ text: StaticString, to content: inout [UInt8]) {
+            text.withUTF8Buffer { bytes in
+                unsafe content.append(contentsOf: bytes)
+            }
         }
     }
 #endif

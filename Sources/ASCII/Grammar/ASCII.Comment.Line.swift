@@ -4,11 +4,11 @@
         public struct Line: Sendable {
 
             @usableFromInline
-            let prefixBytes: [UInt8]
+            let prefix: StaticString
 
             @inlinable
             public init(prefix: StaticString = "//") {
-                self.prefixBytes = prefix.withUTF8Buffer { unsafe [UInt8]($0) }
+                self.prefix = prefix
             }
         }
     }

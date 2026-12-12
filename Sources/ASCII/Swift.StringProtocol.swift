@@ -16,24 +16,35 @@ extension Swift.StringProtocol {
     }
 
     public init(ascii lineEnding: ASCII::ASCII.Line.Ending) {
-        let bytes: [UInt8] =
+        let text: Swift.String =
             switch lineEnding {
-            case .lf: [ASCII::ASCII.Character.Control.lf]
-            case .cr: [ASCII::ASCII.Character.Control.cr]
-            case .crlf: [ASCII::ASCII.Character.Control.cr, ASCII::ASCII.Character.Control.lf]
+            case .lf: "\n"
+            case .cr: "\r"
+            case .crlf: "\r\n"
             }
-        self.init(decoding: bytes, as: UTF8.self)
+        self.init(decoding: text.utf8, as: UTF8.self)
     }
 
     public init?(ascii bytes: [Byte]) {
         guard bytes.allSatisfy({ $0.bitPattern < 0x80 }) else { return nil }
-        self.init(decoding: bytes.lazy.map({ $0.bitPattern }), as: UTF8.self)
+        let text = Swift.String(unsafeUninitializedCapacity: bytes.count) { buffer in
+            for (offset, byte) in bytes.enumerated() {
+                unsafe buffer[offset] = byte.bitPattern
+            }
+            return bytes.count
+        }
+        self.init(decoding: text.utf8, as: UTF8.self)
     }
 
     @inlinable
     public init<Codes: Swift.Sequence>(ascii codes: Codes)
     where Codes.Element == ASCII::ASCII.Code {
-        self.init(decoding: codes.lazy.map({ $0.underlying }), as: UTF8.self)
+        var text = ""
+        text.reserveCapacity(codes.underestimatedCount)
+        for code in codes {
+            text.unicodeScalars.append(Unicode.Scalar(code.underlying))
+        }
+        self.init(decoding: text.utf8, as: UTF8.self)
     }
 
     public init?(ascii byte: Byte) {
