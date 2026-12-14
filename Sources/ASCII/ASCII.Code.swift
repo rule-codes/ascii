@@ -138,6 +138,11 @@ extension ASCII.Code {
     }
 
     @_transparent
+    public var isPunctuation: Bool {
+        ASCII.Classification.isPunctuation(underlying)
+    }
+
+    @_transparent
     public func lowercased() -> ASCII.Code {
         ASCII.Case.Conversion.convert(self, to: .lower)
     }

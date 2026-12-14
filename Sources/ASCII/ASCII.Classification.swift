@@ -124,6 +124,11 @@ extension ASCII.Classification {
         let flags = _lookup(byte)
         return flags & (_digit | _upper | _lower) != 0
     }
+
+    @_transparent
+    public static func isPunctuation(_ byte: UInt8) -> Bool {
+        isVisible(byte) && !isAlphanumeric(byte)
+    }
 }
 
 extension ASCII.Classification {
