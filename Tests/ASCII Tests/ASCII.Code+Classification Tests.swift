@@ -73,7 +73,7 @@ extension `ASCII.Code+Classification Tests`.`ASCII Code classification` {
             ASCII::ASCII.Code.0.underlying, ASCII::ASCII.Code.del.underlying, 0x80,
         ])
         func `Spaces, letters, digits, controls and non-ASCII bytes are not punctuation`(byte: UInt8) {
-            #expect(!ASCII::ASCII.Code(byte).isPunctuation)
+            #expect(!ASCII::ASCII.Classification.isPunctuation(byte))
         }
 
         @Test

@@ -9,6 +9,7 @@ extension ASCII {
 
         @inlinable
         public init(_ underlying: consuming UInt8) {
+            precondition(underlying < 0x80, "ASCII.Code must be in 0x00...0x7F")
             self.underlying = underlying
         }
     }
