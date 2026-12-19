@@ -84,7 +84,7 @@
                 ASCII.Decimal.Parser<_, UInt16>()
             }
             .map { pair in Network.Endpoint(host: pair.0, port: pair.1) }
-            .mapFailure { either -> Network.Endpoint.Error in
+            .failure { either -> Network.Endpoint.Error in
                 switch either {
                 case .right: .invalidPort
                 case .left(.left): .invalidHost
@@ -113,7 +113,7 @@
                 ASCII.Decimal.Parser<_, UInt16>()
             }
             .map { pair in Geometry.Point(x: pair.0, y: pair.1, z: pair.2) }
-            .mapFailure { either -> Geometry.Point.Error in
+            .failure { either -> Geometry.Point.Error in
                 switch either {
                 case .right:
                     return .invalidZ
@@ -151,7 +151,7 @@
                 ASCII.Decimal.Parser<_, UInt32>()
             }
             .map { pair in Measurement.Range(lower: pair.0, upper: pair.1) }
-            .mapFailure { either -> Measurement.Range.Error in
+            .failure { either -> Measurement.Range.Error in
                 switch either {
                 case .right: .invalidUpper
                 case .left(.left): .invalidLower
@@ -195,7 +195,7 @@
                 ASCII.Decimal.Parser<_, UInt16>()
             }
             .map { pair in Weighted.Endpoint(endpoint: pair.0, weight: pair.1) }
-            .mapFailure { either -> Weighted.Endpoint.Error in
+            .failure { either -> Weighted.Endpoint.Error in
                 switch either {
                 case .right: .invalidWeight
                 case .left(.left): .invalidEndpoint
