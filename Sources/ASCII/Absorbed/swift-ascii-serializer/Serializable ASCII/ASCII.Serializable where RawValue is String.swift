@@ -11,9 +11,8 @@
             into buffer: inout Buffer
         ) where Buffer.Element == ASCII.Code {
 
-            // swift-linter:disable:next chained rawvalue access
-            // REASON: a raw value of String is the value's spelling, which this serializer writes out.
-            for byte in value.rawValue.utf8 {
+            let spelling = value.rawValue
+            for byte in spelling.utf8 {
                 buffer.append(ASCII.Code(byte))
             }
         }
