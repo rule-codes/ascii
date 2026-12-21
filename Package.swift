@@ -74,9 +74,9 @@ let package = Package(
             name: "ASCII Decimal Machine",
             dependencies: [
                 .target(name: "ASCII"),
-                .product(name: "Binary", package: "binary"),
-                .product(name: "Binary Parser", package: "binary"),
-                .product(name: "Byte", package: "byte"),
+                .product(name: "Binary", package: "binary", condition: .when(traits: ["Binary"])),
+                .product(name: "Binary Parser", package: "binary", condition: .when(traits: ["Binary"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Binary"])),
             ]
         ),
         .testTarget(
