@@ -86,4 +86,56 @@
             #expect(input.isEmpty)
         }
     }
+
+    extension `Parser.Whitespace Tests`.`ASCII.Whitespace`.Unit {
+        @Test
+        func `Vertical counts each line ending once`() throws {
+            var input = "\n\r\n\ra"[...].utf8
+
+            #expect(try ASCII.Whitespace.Vertical().parse(&input) == 3)
+            #expect(Substring(input) == "a")
+        }
+
+        @Test
+        func `Any consumes spaces and line endings`() throws {
+            var input = " \t\r\na"[...].utf8
+
+            #expect(try ASCII.Whitespace.`Any`().parse(&input) == 4)
+            #expect(Substring(input) == "a")
+        }
+
+        @Test(arguments: [
+            (ASCII.Whitespace.Skip.Kind.horizontal, "\n\ra"),
+            (ASCII.Whitespace.Skip.Kind.vertical, " a"),
+            (ASCII.Whitespace.Skip.Kind.any, "a"),
+        ])
+        func `Skip consumes only its kind`(kind: ASCII.Whitespace.Skip.Kind, rest: String) {
+            let text =
+                switch kind {
+                case .horizontal: " \t\n\ra"
+                case .vertical: "\n\r\n\r a"
+                case .any: " \n\t\ra"
+                }
+            var input = text[...].utf8
+
+            ASCII.Whitespace.Skip(kind: kind).parse(&input)
+
+            #expect(Substring(input) == rest)
+        }
+    }
+
+    extension `Parser.Whitespace Tests`.`ASCII.Whitespace`.`Edge Case` {
+        @Test
+        func `Vertical and Any refuse input that starts with text`() {
+            var vertical = "a"[...].utf8
+            var any = "a"[...].utf8
+
+            #expect(throws: Parser.Constraint.Error.self) {
+                try ASCII.Whitespace.Vertical().parse(&vertical)
+            }
+            #expect(throws: Parser.Constraint.Error.self) {
+                try ASCII.Whitespace.`Any`().parse(&any)
+            }
+        }
+    }
 #endif

@@ -9,3 +9,6 @@ extension ASCII.Digits {
         case atMost(Int)
     }
 }
+
+extension ASCII.Digits.Count: Swift.Sendable {}
+extension ASCII.Digits.Count: Swift.Hashable {}

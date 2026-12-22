@@ -57,11 +57,7 @@
                     depth += 1
                     ASCII.Comment.append(open, to: &content)
                 } else {
-                    guard let byte = input.first else {
-                        preconditionFailure("input is non-empty inside the scanning loop")
-                    }
-                    content.append(byte)
-                    input.removeFirst()
+                    content.append(input.removeFirst())
                 }
             }
 

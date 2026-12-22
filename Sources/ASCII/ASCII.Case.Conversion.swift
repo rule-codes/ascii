@@ -78,6 +78,7 @@ extension ASCII {
             }
             return count
         }
-        return S(result) ?? S(decoding: result.utf8, as: UTF8.self)
+        if let converted = S(result) { return converted }
+        return S(decoding: result.utf8, as: UTF8.self)
     }
 }

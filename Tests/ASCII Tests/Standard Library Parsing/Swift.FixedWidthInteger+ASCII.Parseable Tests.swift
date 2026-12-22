@@ -82,4 +82,31 @@
             #expect(slice.map(\.bitPattern) == Array("42".utf8))
         }
     }
+
+    extension `FixedWidthInteger+Parseable Tests` {
+        @Test
+        static func `each integer type gives its own decimal parser`() throws {
+            let digits: ArraySlice<Byte> = [ASCII.Code.`4`.byte, ASCII.Code.`2`.byte]
+            var input = digits
+            #expect(try Int.parser.parse(&input) == 42)
+            input = digits
+            #expect(try Int8.parser.parse(&input) == 42)
+            input = digits
+            #expect(try Int16.parser.parse(&input) == 42)
+            input = digits
+            #expect(try Int32.parser.parse(&input) == 42)
+            input = digits
+            #expect(try Int64.parser.parse(&input) == 42)
+            input = digits
+            #expect(try UInt.parser.parse(&input) == 42)
+            input = digits
+            #expect(try UInt8.parser.parse(&input) == 42)
+            input = digits
+            #expect(try UInt16.parser.parse(&input) == 42)
+            input = digits
+            #expect(try UInt32.parser.parse(&input) == 42)
+            input = digits
+            #expect(try UInt64.parser.parse(&input) == 42)
+        }
+    }
 #endif

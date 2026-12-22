@@ -9,3 +9,5 @@ extension ASCII.Line {
         case crlf
     }
 }
+
+extension ASCII.Line.Ending: Swift.Sendable {}

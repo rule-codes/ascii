@@ -7,3 +7,5 @@ extension ASCII.Code {
         case notASCII(byte: Byte)
     }
 }
+
+extension ASCII.Code.Error: Swift.Hashable {}

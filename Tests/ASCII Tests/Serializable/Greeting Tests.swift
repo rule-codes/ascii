@@ -76,4 +76,15 @@
             #expect([Byte](greeting) == [0x4F, 0x4B].map(Byte.init(bitPattern:)))
         }
     }
+
+    extension Greeting.`Greetings serialize through ASCII and Binary APIs`
+        .`ASCII codes retain their byte values`
+    {
+        @Test
+        func `A value becomes the string of its codes`() {
+            let greeting = Greeting(codes: [.O, .K])
+
+            #expect(String(ascii: greeting) == "OK")
+        }
+    }
 #endif

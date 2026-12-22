@@ -113,3 +113,13 @@ extension `ASCII.Decimal Tests`.`Decimal serialization preserves full width inte
         #expect(codes.map(\.underlying) == expected)
     }
 }
+
+extension `ASCII.Decimal Tests` {
+    @Test
+    static func `a digit and its value convert both ways`() {
+        #expect(ASCII.Decimal.code(7) == .`7`)
+        #expect(ASCII.Decimal.code(10) == nil)
+        #expect(ASCII.Decimal.value(.`7`) == 7)
+        #expect(ASCII.Decimal.value(.a) == nil)
+    }
+}

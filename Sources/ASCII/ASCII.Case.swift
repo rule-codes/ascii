@@ -6,3 +6,5 @@ extension ASCII {
         case lower
     }
 }
+
+extension ASCII.Case: Swift.Sendable {}

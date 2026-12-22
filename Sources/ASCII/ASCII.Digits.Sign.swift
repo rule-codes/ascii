@@ -7,3 +7,5 @@ extension ASCII.Digits {
         case optional
     }
 }
+
+extension ASCII.Digits.Sign: Swift.Sendable {}

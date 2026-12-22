@@ -76,4 +76,21 @@
             }
         }
     }
+
+    extension `Parser.Identifier Tests`.`ASCII.Identifier`.Unit {
+        @Test
+        func `Custom takes its start and continue characters from the caller`() throws {
+            let parser = ASCII.Identifier.Custom(
+                start: { $0 == UInt8(ascii: "$") },
+                continue: { $0 == UInt8(ascii: "a") }
+            )
+            var input = "$aab"[...].utf8
+
+            #expect(try parser.parse(&input) == 3)
+            #expect(Substring(input) == "b")
+            #expect(throws: Parser.Match.Error.self) {
+                try parser.parse(&input)
+            }
+        }
+    }
 #endif

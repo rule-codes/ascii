@@ -84,3 +84,7 @@ extension Swift.Character {
         self.init(UnicodeScalar(byte))
     }
 }
+
+extension Swift.Character.ASCII: Swift.Sendable {}
+extension Swift.Character.ASCII: Swift.Equatable {}
+extension Swift.Character.ASCII: Swift.Hashable {}
