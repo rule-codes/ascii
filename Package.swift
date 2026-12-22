@@ -109,7 +109,6 @@ let package = Package(
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Carrier", package: "carrier"),
-                .product(name: "Checkpoint", package: "checkpoint"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Either", package: "either"),
