@@ -1,22 +1,192 @@
 # ascii
 
-Use this package when you read or write bytes as ASCII text: naming characters by their ASCII names, classifying and case-converting bytes, normalising line endings, and converting integers and decimal floating-point numbers to and from ASCII digits. Start from `ASCII.Code`, one ASCII character held as a byte, and `ASCII.Classification`. With the `Parser` trait, `ASCII.Newline`, `ASCII.Whitespace`, `ASCII.Comment`, `ASCII.Identifier` and `ASCII.Quoted` parse the lexical pieces of a text format from a `Substring.UTF8View`. To read numbers, use `ASCII.Decimal.Parser`, `ASCII.Hexadecimal.Parser`, `ASCII.Octal.Parser`, `ASCII.Binary.Parser` or `ASCII.Decimal.Float.Parser`. To write them, use `ASCII.Decimal.Serializer`, `ASCII.Hexadecimal.Serializer`, `ASCII.Octal.Serializer` or `ASCII.Binary.Serializer`. `ASCII.Decimal.Coder` does both from one configuration. To give your own byte carrier ASCII constants, use `ASCII.Namespace` through the `ascii` member on `Carrier.Protocol`. For Unicode text, use `Swift.String`. To turn byte offsets in source text into line:column locations, use the sibling text. `ASCII.Decimal.Machine`, behind the trait `Binary`, parses ASCII decimal integers as binary machine parsers.
+Use this package when you read or write bytes as ASCII text: naming characters by their ASCII names, classifying and case-converting bytes, normalising line endings, and converting integers and decimal floating-point numbers to and from ASCII digits.
 
-## Laws
+Class: atom.
 
-- Classification works on byte values, not Unicode properties. Whitespace is exactly HT, LF, CR and SP: VT and FF do not count. Control is 0x00 to 0x1F plus DEL. Printable is 0x20 to 0x7E, and visible is the same range without SP. Punctuation is a visible byte that is neither a letter nor a digit. A byte at or above 0x80 satisfies no classification predicate. `ASCII.Classification.isAllLowercase` and `ASCII.Classification.isAllUppercase` hold when no letter of the other case occurs, so input that is empty or holds only digits satisfies both.
-- On a cursor of bytes, `upcoming()` gives the next byte as an `ASCII.Code` and consumes nothing; it gives nil at the end and for a byte at or above 0x80. `advance(past:)` consumes one byte only when it is that code.
-- Case conversion changes only A to Z and a to z. Every other byte, and every non-ASCII `Swift.Character`, comes back unchanged.
-- `ASCII.normalized(_:to:)` treats a CRLF pair, a lone CR and a lone LF each as one line ending and replaces each with the target ending. Input that contains neither CR nor LF comes back byte for byte.
-- The integer parsers read an optional sign, then digits of their radix, and stop before the first byte that is not such a digit. That byte stays in the input. Hexadecimal letters are accepted in either case. On any failure, the input is restored to where the parse began. A negative count is rejected before any byte is read.
-- With `ASCII.Digits.Sign.none`, a leading plus or minus sign is not consumed, so the parse fails for lack of digits. With `ASCII.Digits.Sign.optional`, a minus sign is accepted only when the output type is signed. Negative numbers accumulate towards the type's minimum, so that minimum parses without overflow. Overflow is checked after every digit, and it fails the whole number.
-- `ASCII.Digits.Count.exactly` fails unless exactly that many digits are present, and it never reads a further digit. A count of exactly zero always fails. `ASCII.Digits.Count.atMost` stops after that many digits and needs at least one.
-- `ASCII.Decimal.Float.Parser` reads an optional sign, digits, an optional point followed by digits, and an optional exponent: e or E, an optional sign, then digits. It needs at least one digit before or after the point. An exponent marker that has no digits after it is left in the input. The result is the correctly rounded `Double`, bit-identical to what `Swift.Double` produces from the same text, including negative zero and subnormal values. An exponent beyond the representable range gives zero or infinity with the parsed sign rather than a failure. There is no syntax for infinity, NaN or hexadecimal floating-point numbers.
-- The serializers write the canonical spelling: no plus sign, no leading zeros, a single 0 for zero, and a leading minus sign for negative values. `ASCII.Hexadecimal.Serializer` writes lowercase letters, but `ASCII.Hexadecimal.code(_:case:)` defaults to uppercase. Every serializer appends to the buffer and leaves its existing contents intact. `ASCII.Decimal.serialize(_:into:)` handles integers up to 128 bits wide, including each type's minimum.
-- `ASCII.Decimal.Coder` counts the digits of the magnitude and leaves out the sign. `ASCII.Digits.Count.exactly` pads with zeros between the sign and the digits, and `ASCII.Digits.Count.atMost` never pads. A value with more digits than the count fails. Every configuration failure is thrown before any byte is appended. With `ASCII.Digits.Count.greedy`, parsing and then serializing gives the canonical spelling rather than the original text: an explicit plus sign and leading zeros are dropped.
-- The parsers of `ASCII.Newline`, `ASCII.Whitespace`, `ASCII.Comment`, `ASCII.Identifier` and `ASCII.Quoted` read UTF-8 bytes from a `Substring.UTF8View`, and their character classes are ASCII only. Text they return is decoded as UTF-8, with invalid bytes replaced rather than rejected. They consume the longest run they accept, and on failure may leave part of the input consumed.
-- `ASCII.Quoted.Double` understands only a backslash followed by a backslash, a double quote, n, r, t, 0, b or f. Any other escape fails, and there is no Unicode escape. `ASCII.Quoted.Single` has no escapes, so a backslash is literal. `ASCII.Quoted.Doubling` reads a doubled quote as one quote and always accepts raw newlines. The other two reject a raw CR or LF unless `multiline` is true.
-- `ASCII.Comment.Line` returns the text after the prefix and stops before CR or LF without consuming it. `ASCII.Comment.Block` returns the text between the outer delimiters. Unless `nestable` is true, the first closing delimiter ends it. When nested, inner delimiters stay in the returned text.
-- `ASCII.Newline.Any` and `ASCII.Whitespace.Vertical` count CR, LF and CRLF each as one newline. `ASCII.Whitespace.Horizontal` takes only spaces and tabs. These and `ASCII.Whitespace.Any` fail on zero matches. `ASCII.Whitespace.Skip` and `ASCII.Newline.Line` never fail.
-- `ASCII.Identifier.C` and `ASCII.Identifier.Custom` return the number of bytes matched, not the text.
-- `ASCII.Decimal.Machine` requires at least one digit and accepts any number of leading zeros. `signed` accepts an optional `+` or `-` (so `-0` is valid). `unsigned` rejects any sign with `.predicateFailed(byte:)`. A value that is too large for the type faults with `.outOfRange` after consuming every digit. It never succeeds on a shorter prefix.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ascii", branch: "main")`
+- `.product(name: "ASCII", package: "ascii")`
+- `.product(name: "ASCII Decimal Machine", package: "ascii")`
+- `.product(name: "ASCII Parser Test Support", package: "ascii")`
+
+## Products
+
+- `ASCII` (library)
+- `ASCII Decimal Machine` (library)
+- `ASCII Parser Test Support` (library)
+
+## Traits
+
+- `Coder`
+- `Parser`
+- `Serializer`
+- `Binary`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### ASCII
+
+- `ASCII` (enum)
+- `ASCII.Binary` (enum)
+- `ASCII.Binary.Error` (enum)
+- `ASCII.Binary.Parser` (struct)
+- `ASCII.Binary.Parser.Body` (typealias)
+- `ASCII.Binary.Parser.Failure` (typealias)
+- `ASCII.Binary.Parser.Output` (typealias)
+- `ASCII.Binary.Serializer` (struct)
+- `ASCII.Binary.Serializer.Body` (typealias)
+- `ASCII.Binary.Serializer.Buffer` (typealias)
+- `ASCII.Binary.Serializer.Failure` (typealias)
+- `ASCII.Binary.Serializer.Output` (typealias)
+- `ASCII.Case` (enum)
+- `ASCII.Case.Conversion` (enum)
+- `ASCII.Character` (enum)
+- `ASCII.Character.Control` (enum)
+- `ASCII.Character.Graphic` (enum)
+- `ASCII.Classification` (enum)
+- `ASCII.Code` (struct)
+- `ASCII.Code.Error` (enum)
+- `ASCII.Code.Underlying` (typealias)
+- `ASCII.Comment` (enum)
+- `ASCII.Comment.Block` (struct)
+- `ASCII.Comment.Block.Error` (enum)
+- `ASCII.Comment.Block.Failure` (typealias)
+- `ASCII.Comment.Block.Input` (typealias)
+- `ASCII.Comment.Block.Output` (typealias)
+- `ASCII.Comment.Line` (struct)
+- `ASCII.Comment.Line.Failure` (typealias)
+- `ASCII.Comment.Line.Input` (typealias)
+- `ASCII.Comment.Line.Output` (typealias)
+- `ASCII.Decimal` (enum)
+- `ASCII.Decimal.Coder` (struct)
+- `ASCII.Decimal.Coder.Failure` (typealias)
+- `ASCII.Decimal.Coder.Output` (typealias)
+- `ASCII.Decimal.Error` (enum)
+- `ASCII.Decimal.Float` (enum)
+- `ASCII.Decimal.Float.Error` (enum)
+- `ASCII.Decimal.Float.Parser` (struct)
+- `ASCII.Decimal.Float.Parser.Body` (typealias)
+- `ASCII.Decimal.Float.Parser.Failure` (typealias)
+- `ASCII.Decimal.Float.Parser.Output` (typealias)
+- `ASCII.Decimal.Parser` (struct)
+- `ASCII.Decimal.Parser.Body` (typealias)
+- `ASCII.Decimal.Parser.Failure` (typealias)
+- `ASCII.Decimal.Parser.Output` (typealias)
+- `ASCII.Decimal.Serializer` (struct)
+- `ASCII.Decimal.Serializer.Buffer` (typealias)
+- `ASCII.Decimal.Serializer.Failure` (typealias)
+- `ASCII.Decimal.Serializer.Output` (typealias)
+- `ASCII.Digits` (enum)
+- `ASCII.Digits.Count` (enum)
+- `ASCII.Digits.Sign` (enum)
+- `ASCII.Hexadecimal` (enum)
+- `ASCII.Hexadecimal.Error` (enum)
+- `ASCII.Hexadecimal.Parser` (struct)
+- `ASCII.Hexadecimal.Parser.Body` (typealias)
+- `ASCII.Hexadecimal.Parser.Failure` (typealias)
+- `ASCII.Hexadecimal.Parser.Output` (typealias)
+- `ASCII.Hexadecimal.Serializer` (struct)
+- `ASCII.Hexadecimal.Serializer.Body` (typealias)
+- `ASCII.Hexadecimal.Serializer.Buffer` (typealias)
+- `ASCII.Hexadecimal.Serializer.Failure` (typealias)
+- `ASCII.Hexadecimal.Serializer.Output` (typealias)
+- `ASCII.Identifier` (enum)
+- `ASCII.Identifier.C` (struct)
+- `ASCII.Identifier.C.Failure` (typealias)
+- `ASCII.Identifier.C.Input` (typealias)
+- `ASCII.Identifier.C.Output` (typealias)
+- `ASCII.Identifier.Custom` (struct)
+- `ASCII.Identifier.Custom.Failure` (typealias)
+- `ASCII.Identifier.Custom.Input` (typealias)
+- `ASCII.Identifier.Custom.Output` (typealias)
+- `ASCII.Line` (enum)
+- `ASCII.Line.Ending` (enum)
+- `ASCII.Namespace` (enum)
+- `ASCII.Newline` (enum)
+- `ASCII.Newline.Any` (struct)
+- `ASCII.Newline.Any.Failure` (typealias)
+- `ASCII.Newline.Any.Input` (typealias)
+- `ASCII.Newline.Any.Output` (typealias)
+- `ASCII.Newline.CR` (struct)
+- `ASCII.Newline.CR.Failure` (typealias)
+- `ASCII.Newline.CR.Input` (typealias)
+- `ASCII.Newline.CR.Output` (typealias)
+- `ASCII.Newline.CRLF` (struct)
+- `ASCII.Newline.CRLF.Failure` (typealias)
+- `ASCII.Newline.CRLF.Input` (typealias)
+- `ASCII.Newline.CRLF.Output` (typealias)
+- `ASCII.Newline.LF` (struct)
+- `ASCII.Newline.LF.Failure` (typealias)
+- `ASCII.Newline.LF.Input` (typealias)
+- `ASCII.Newline.LF.Output` (typealias)
+- `ASCII.Newline.Line` (struct)
+- `ASCII.Newline.Line.Failure` (typealias)
+- `ASCII.Newline.Line.Input` (typealias)
+- `ASCII.Newline.Line.Output` (typealias)
+- `ASCII.Octal` (enum)
+- `ASCII.Octal.Error` (enum)
+- `ASCII.Octal.Parser` (struct)
+- `ASCII.Octal.Parser.Body` (typealias)
+- `ASCII.Octal.Parser.Failure` (typealias)
+- `ASCII.Octal.Parser.Output` (typealias)
+- `ASCII.Octal.Serializer` (struct)
+- `ASCII.Octal.Serializer.Body` (typealias)
+- `ASCII.Octal.Serializer.Buffer` (typealias)
+- `ASCII.Octal.Serializer.Failure` (typealias)
+- `ASCII.Octal.Serializer.Output` (typealias)
+- `ASCII.Parseable` (protocol)
+- `ASCII.Parser` (enum)
+- `ASCII.Quoted` (enum)
+- `ASCII.Quoted.Double` (struct)
+- `ASCII.Quoted.Double.Failure` (typealias)
+- `ASCII.Quoted.Double.Input` (typealias)
+- `ASCII.Quoted.Double.Output` (typealias)
+- `ASCII.Quoted.Doubling` (struct)
+- `ASCII.Quoted.Doubling.Failure` (typealias)
+- `ASCII.Quoted.Doubling.Input` (typealias)
+- `ASCII.Quoted.Doubling.Output` (typealias)
+- `ASCII.Quoted.Error` (enum)
+- `ASCII.Quoted.Escape` (enum)
+- `ASCII.Quoted.Single` (struct)
+- `ASCII.Quoted.Single.Failure` (typealias)
+- `ASCII.Quoted.Single.Input` (typealias)
+- `ASCII.Quoted.Single.Output` (typealias)
+- `ASCII.SPACE` (enum)
+- `ASCII.Serializable` (protocol)
+- `ASCII.Serializer` (enum)
+- `ASCII.Validation` (enum)
+- `ASCII.Whitespace` (enum)
+- `ASCII.Whitespace.Any` (struct)
+- `ASCII.Whitespace.Any.Failure` (typealias)
+- `ASCII.Whitespace.Any.Input` (typealias)
+- `ASCII.Whitespace.Any.Output` (typealias)
+- `ASCII.Whitespace.Horizontal` (struct)
+- `ASCII.Whitespace.Horizontal.Failure` (typealias)
+- `ASCII.Whitespace.Horizontal.Input` (typealias)
+- `ASCII.Whitespace.Horizontal.Output` (typealias)
+- `ASCII.Whitespace.Skip` (struct)
+- `ASCII.Whitespace.Skip.Failure` (typealias)
+- `ASCII.Whitespace.Skip.Input` (typealias)
+- `ASCII.Whitespace.Skip.Kind` (enum)
+- `ASCII.Whitespace.Skip.Output` (typealias)
+- `ASCII.Whitespace.Vertical` (struct)
+- `ASCII.Whitespace.Vertical.Failure` (typealias)
+- `ASCII.Whitespace.Vertical.Input` (typealias)
+- `ASCII.Whitespace.Vertical.Output` (typealias)
+- `Character.ASCII` (struct)
+
+### ASCII_Decimal_Machine
+
+- `ASCII.Decimal.Machine` (enum)
