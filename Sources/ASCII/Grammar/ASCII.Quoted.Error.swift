@@ -1,7 +1,7 @@
 #if Parser
 
     extension ASCII.Quoted {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case missingOpenQuote
 
@@ -12,4 +12,6 @@
             case unexpectedNewline
         }
     }
+
+    extension ASCII.Quoted.Error: Swift.Hashable {}
 #endif

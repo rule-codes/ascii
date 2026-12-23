@@ -21,4 +21,7 @@
             ASCII.Decimal.serialize(output, into: &buffer)
         }
     }
+
+    extension ASCII.Decimal.Serializer: Swift.Equatable where T: Swift.Equatable {}
+    extension ASCII.Decimal.Serializer: Swift.Hashable where T: Swift.Hashable {}
 #endif

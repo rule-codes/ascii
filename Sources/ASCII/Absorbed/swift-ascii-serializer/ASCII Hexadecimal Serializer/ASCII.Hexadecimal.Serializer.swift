@@ -52,4 +52,7 @@
             ASCII.Code(nibble < 10 ? nibble &+ 0x30 : nibble &+ 0x57)
         }
     }
+
+    extension ASCII.Hexadecimal.Serializer: Swift.Equatable where T: Swift.Equatable {}
+    extension ASCII.Hexadecimal.Serializer: Swift.Hashable where T: Swift.Hashable {}
 #endif

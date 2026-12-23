@@ -1,7 +1,7 @@
 #if Parser
     extension ASCII.Octal {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case invalidCount(Int)
 
@@ -14,4 +14,6 @@
             case invalidSign
         }
     }
+
+    extension ASCII.Octal.Error: Swift.Hashable {}
 #endif

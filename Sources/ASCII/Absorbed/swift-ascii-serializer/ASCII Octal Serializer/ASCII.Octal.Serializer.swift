@@ -47,4 +47,7 @@
             }
         }
     }
+
+    extension ASCII.Octal.Serializer: Swift.Equatable where T: Swift.Equatable {}
+    extension ASCII.Octal.Serializer: Swift.Hashable where T: Swift.Hashable {}
 #endif

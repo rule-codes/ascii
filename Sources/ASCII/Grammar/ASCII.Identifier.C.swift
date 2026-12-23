@@ -7,4 +7,6 @@
         }
     }
 
+    extension ASCII.Identifier.C: Swift.Equatable {}
+    extension ASCII.Identifier.C: Swift.Hashable {}
 #endif

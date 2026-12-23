@@ -6,4 +6,7 @@
             public init() {}
         }
     }
+
+    extension ASCII.Newline.LF: Swift.Equatable {}
+    extension ASCII.Newline.LF: Swift.Hashable {}
 #endif

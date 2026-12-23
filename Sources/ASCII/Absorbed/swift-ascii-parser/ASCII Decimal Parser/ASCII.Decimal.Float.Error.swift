@@ -1,7 +1,7 @@
 #if Parser
     extension ASCII.Decimal.Float {
 
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
 
             case empty
 

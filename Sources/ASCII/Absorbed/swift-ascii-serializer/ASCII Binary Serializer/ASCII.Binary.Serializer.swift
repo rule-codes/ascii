@@ -47,4 +47,7 @@
             }
         }
     }
+
+    extension ASCII.Binary.Serializer: Swift.Equatable where T: Swift.Equatable {}
+    extension ASCII.Binary.Serializer: Swift.Hashable where T: Swift.Hashable {}
 #endif

@@ -6,4 +6,7 @@
             public init() {}
         }
     }
+
+    extension ASCII.Whitespace.Vertical: Swift.Equatable {}
+    extension ASCII.Whitespace.Vertical: Swift.Hashable {}
 #endif

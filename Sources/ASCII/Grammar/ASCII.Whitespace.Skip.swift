@@ -11,4 +11,7 @@
             }
         }
     }
+
+    extension ASCII.Whitespace.Skip: Swift.Equatable {}
+    extension ASCII.Whitespace.Skip: Swift.Hashable {}
 #endif

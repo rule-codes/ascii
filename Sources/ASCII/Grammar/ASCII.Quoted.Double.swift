@@ -12,4 +12,6 @@
         }
     }
 
+    extension ASCII.Quoted.Double: Swift.Equatable {}
+    extension ASCII.Quoted.Double: Swift.Hashable {}
 #endif
