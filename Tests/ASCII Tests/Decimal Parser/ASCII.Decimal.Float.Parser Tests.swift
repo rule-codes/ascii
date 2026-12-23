@@ -18,7 +18,7 @@
     }
 
     private func parse(_ s: String) throws(ASCII.Decimal.Float.Error) -> Double {
-        let parser = ASCII.Decimal.Float.Parser<Cursor>()
+        let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
         var input = bytes(s)
         return try parser.parse(&input)
     }
@@ -113,7 +113,7 @@
 
         @Test
         func `empty input`() throws {
-            let parser = ASCII.Decimal.Float.Parser<Cursor>()
+            let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
             var input = bytes("")
             #expect(throws: ASCII.Decimal.Float.Error.empty) {
                 try parser.parse(&input)
@@ -122,7 +122,7 @@
 
         @Test
         func `sign only`() throws {
-            let parser = ASCII.Decimal.Float.Parser<Cursor>()
+            let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
             var input = bytes("-")
             #expect(throws: ASCII.Decimal.Float.Error.missingDigits) {
                 try parser.parse(&input)
@@ -131,7 +131,7 @@
 
         @Test
         func `stops at non-numeric byte`() throws {
-            let parser = ASCII.Decimal.Float.Parser<Cursor>()
+            let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
             var input = bytes("3.14abc")
             let v = try parser.parse(&input)
             #expect(v == 3.14)
@@ -141,7 +141,7 @@
         @Test
         func `rewinds trailing e with no digits`() throws {
 
-            let parser = ASCII.Decimal.Float.Parser<Cursor>()
+            let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
             var input = bytes("1e")
             let v = try parser.parse(&input)
             #expect(v == 1.0)
@@ -207,7 +207,7 @@
 
         @Test
         func `parses then stops on whitespace`() throws {
-            let parser = ASCII.Decimal.Float.Parser<Cursor>()
+            let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
             var input = bytes("42.5 next")
             let v = try parser.parse(&input)
             #expect(v == 42.5)
@@ -216,7 +216,7 @@
 
         @Test
         func `parses then stops on comma`() throws {
-            let parser = ASCII.Decimal.Float.Parser<Cursor>()
+            let parser = ASCII.Decimal.Float.Parser<Cursor, Double>()
             var input = bytes("1.5,2.5")
             let v = try parser.parse(&input)
             #expect(v == 1.5)
@@ -292,7 +292,7 @@
         func `exponent extremes agree across mantissa paths`(_ text: String) throws {
             let expected = try #require(Double(text))
             var input = bytes(text + ",tail")
-            let value = try ASCII.Decimal.Float.Parser<Cursor>().parse(&input)
+            let value = try ASCII.Decimal.Float.Parser<Cursor, Double>().parse(&input)
             #expect(value.bitPattern == expected.bitPattern)
             #expect(input.map(\.bitPattern) == Array(",tail".utf8))
             let storage = [Byte](utf8: text)

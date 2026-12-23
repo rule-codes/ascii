@@ -1,9 +1,10 @@
 #if Parser
     extension ASCII.Integer {
-        @usableFromInline
-        package enum Error: Swift.Error {
+        public enum Error: Swift.Error, Equatable {
             case noDigits, overflow, insufficientDigits, invalidSign
             case invalidCount(Int)
         }
     }
+
+    extension ASCII.Integer.Error: Swift.Hashable {}
 #endif

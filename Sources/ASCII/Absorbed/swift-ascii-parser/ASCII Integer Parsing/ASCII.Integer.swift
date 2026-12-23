@@ -5,8 +5,7 @@
     public import Iterator
 
     extension ASCII {
-        @usableFromInline
-        package enum Integer {}
+        public enum Integer {}
     }
 
     extension ASCII.Integer {
@@ -14,9 +13,10 @@
         package static func parse<Input: Cursor.`Protocol`, T: FixedWidthInteger>(
             _ input: inout Input,
             as: T.Type,
-            radix: Radix,
+            base: Int,
             sign: ASCII.Digits.Sign,
-            count: ASCII.Digits.Count
+            count: ASCII.Digits.Count,
+            value: (UInt8) -> Int? = { digit($0) }
         ) throws(Error) -> T where Input.Element == Byte, Input.Failure == Never {
             let limit: Int?
             switch count {
@@ -54,19 +54,27 @@
                 if let limit, consumed == limit { break }
                 let mark = input.checkpoint
                 guard let byte = input.next() else { break }
-                guard let digit = digit(byte.bitPattern), digit < radix.rawValue else {
+                guard let digit = value(byte.bitPattern), digit < base else {
                     input.seek(to: mark)
                     break
                 }
-                let (product, overflow) = result.multipliedReportingOverflow(by: T(radix.rawValue))
-                guard !overflow else {
+                var product: T = 0
+                if result != 0 {
+                    guard let scale = T(exactly: base), case (let scaled, false) = result.multipliedReportingOverflow(by: scale)
+                    else {
+                        input.seek(to: start)
+                        throw .overflow
+                    }
+                    product = scaled
+                }
+                guard let addend = T(exactly: digit) else {
                     input.seek(to: start)
                     throw .overflow
                 }
                 let combined =
                     negative
-                    ? product.subtractingReportingOverflow(T(digit))
-                    : product.addingReportingOverflow(T(digit))
+                    ? product.subtractingReportingOverflow(addend)
+                    : product.addingReportingOverflow(addend)
                 guard !combined.overflow else {
                     input.seek(to: start)
                     throw .overflow
@@ -94,8 +102,8 @@
         static func digit(_ byte: UInt8) -> Int? {
             switch byte {
             case 0x30...0x39: Int(byte - 0x30)
-            case 0x41...0x46: Int(byte - 0x37)
-            case 0x61...0x66: Int(byte - 0x57)
+            case 0x41...0x5A: Int(byte - 0x37)
+            case 0x61...0x7A: Int(byte - 0x57)
             default: nil
             }
         }

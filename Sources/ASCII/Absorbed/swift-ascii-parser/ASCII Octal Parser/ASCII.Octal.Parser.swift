@@ -35,7 +35,7 @@
                 return try ASCII.Integer.parse(
                     &input,
                     as: T.self,
-                    radix: .octal,
+                    base: 8,
                     sign: sign,
                     count: count
                 )

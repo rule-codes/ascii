@@ -7,24 +7,28 @@
 
     extension ASCII.Decimal.Float {
 
-        public struct Parser<Input: Cursor.`Protocol`>
+        public struct Parser<Input: Cursor.`Protocol`, T: ASCII.Decimal.Float.Value>
         where Input.Element == Byte, Input.Failure == Never {
 
+            public let nonfinite: ASCII.Decimal.Float.Nonfinite
+
             @inlinable
-            public init() {}
+            public init(nonfinite: ASCII.Decimal.Float.Nonfinite = .rejected) {
+                self.nonfinite = nonfinite
+            }
         }
     }
 
     extension ASCII.Decimal.Float.Parser: Parsing {
 
-        public typealias Output = Double
+        public typealias Output = T
 
         public typealias Failure = ASCII.Decimal.Float.Error
 
         public typealias Body = Never
 
         @inlinable
-        public func parse(_ input: inout Input) throws(Failure) -> Double {
+        public func parse(_ input: inout Input) throws(Failure) -> T {
             let start = input.checkpoint
             var consumed = 0
 
@@ -45,9 +49,18 @@
                 input.seek(to: signMark)
             }
 
+            if nonfinite == .accepted {
+                if Self.take([0x69, 0x6E, 0x66], from: &input) {
+                    _ = Self.take([0x69, 0x6E, 0x69, 0x74, 0x79], from: &input)
+                    return negative ? -T.infinity : T.infinity
+                }
+                if Self.take([0x6E, 0x61, 0x6E], from: &input) {
+                    return negative ? -T.nan : T.nan
+                }
+            }
+
             var mantissa: UInt64 = 0
             var nSignificantDigits = 0
-            var nTotalDigits = 0
             var nDigitsAfterPoint = 0
             var tooManyDigits = false
             var sawAnyDigit = false
@@ -67,7 +80,6 @@
                 } else {
                     tooManyDigits = true
                 }
-                nTotalDigits &+= 1
                 consumed += 1
             }
 
@@ -89,7 +101,6 @@
                     } else {
                         tooManyDigits = true
                     }
-                    nTotalDigits &+= 1
                     nDigitsAfterPoint &+= 1
                     consumed += 1
                 }
@@ -155,42 +166,50 @@
             }
 
             let q = explicitExp - nDigitsAfterPoint
-
-            if !tooManyDigits,
-                let fast = ASCII.Decimal.Float.clingerFastPath(
-                    negative: negative,
-                    mantissa: mantissa,
-                    q: q
-                )
-            {
-                return fast
-            } else if !tooManyDigits {
-                return ASCII.Decimal.Float.eiselLemire(
-                    negative: negative,
-                    mantissa: mantissa,
-                    q: q
-                )
-            } else {
-                let end = input.checkpoint
+            let end = input.checkpoint
+            func text() -> Swift.String {
                 input.seek(to: start)
-                var bytes: [Byte] = []
-                bytes.reserveCapacity(consumed)
-                while bytes.count < consumed, let byte = input.next() {
-                    bytes.append(byte)
+                var raw: [UInt8] = []
+                raw.reserveCapacity(consumed)
+                while raw.count < consumed, let byte = input.next() {
+                    raw.append(byte.bitPattern)
                 }
                 input.seek(to: end)
-                _ = nTotalDigits
-                return try ASCII.Decimal.Float.slowPath(bytes: bytes)
+                return Swift.String(decoding: raw, as: Swift.UTF8.self)
             }
+
+            let value: Swift.Double
+            if !tooManyDigits {
+                value =
+                    ASCII.Decimal.Float.clingerFastPath(negative: negative, mantissa: mantissa, q: q)
+                    ?? ASCII.Decimal.Float.eiselLemire(negative: negative, mantissa: mantissa, q: q)
+            } else {
+                value = try ASCII.Decimal.Float.slowPath(string: text())
+            }
+            return ASCII.Decimal.Float.narrowed(value, text: text)
+        }
+
+        @inlinable
+        static func take(_ word: [UInt8], from input: inout Input) -> Bool {
+            let mark = input.checkpoint
+            for expected in word {
+                guard let byte = input.next(), byte.bitPattern | 0x20 == expected else {
+                    input.seek(to: mark)
+                    return false
+                }
+            }
+            return true
         }
     }
 
     extension ASCII.Decimal.Float {
 
         @inlinable
-        public static func parse(
-            _ span: borrowing Swift.Span<Byte>
-        ) throws(Self.Error) -> Double {
+        public static func parse<T: ASCII.Decimal.Float.Value>(
+            _ span: borrowing Swift.Span<Byte>,
+            as type: T.Type = Swift.Double.self,
+            nonfinite: ASCII.Decimal.Float.Nonfinite = .rejected
+        ) throws(Self.Error) -> T {
             guard !span.isEmpty else { throw .empty }
 
             var i = 0
@@ -203,6 +222,23 @@
                 i &+= 1
             } else if first == 0x2B {
                 i &+= 1
+            }
+
+            if nonfinite == .accepted {
+                for (word, value) in [
+                    ([0x69, 0x6E, 0x66, 0x69, 0x6E, 0x69, 0x74, 0x79] as [UInt8], T.infinity),
+                    ([0x69, 0x6E, 0x66], T.infinity),
+                    ([0x6E, 0x61, 0x6E], T.nan),
+                ] where end - i >= word.count {
+                    var matched = 0
+                    while matched < word.count, span[i + matched].bitPattern | 0x20 == word[matched] {
+                        matched &+= 1
+                    }
+                    if matched == word.count {
+                        guard i + matched == end else { throw .malformed }
+                        return negative ? -value : value
+                    }
+                }
             }
 
             var mantissa: UInt64 = 0
@@ -281,29 +317,22 @@
             guard i == end else { throw .malformed }
 
             let q = explicitExp - nDigitsAfterPoint
-
-            if !tooManyDigits,
-                let fast = clingerFastPath(
-                    negative: negative,
-                    mantissa: mantissa,
-                    q: q
-                )
-            {
-                return fast
-            } else if !tooManyDigits {
-                return eiselLemire(
-                    negative: negative,
-                    mantissa: mantissa,
-                    q: q
-                )
-            } else {
-
-                var bytes: [UInt8] = []
-                bytes.reserveCapacity(i)
-                for j in (0..<i) { bytes.append(span[j].bitPattern) }
-                let str = Swift.String(decoding: bytes, as: Swift.UTF8.self)
-                return try slowPath(string: str)
+            func text() -> Swift.String {
+                var raw: [UInt8] = []
+                raw.reserveCapacity(end)
+                for j in (0..<end) { raw.append(span[j].bitPattern) }
+                return Swift.String(decoding: raw, as: Swift.UTF8.self)
             }
+
+            let value: Swift.Double
+            if !tooManyDigits {
+                value =
+                    clingerFastPath(negative: negative, mantissa: mantissa, q: q)
+                    ?? eiselLemire(negative: negative, mantissa: mantissa, q: q)
+            } else {
+                value = try slowPath(string: text())
+            }
+            return narrowed(value, text: text)
         }
     }
 

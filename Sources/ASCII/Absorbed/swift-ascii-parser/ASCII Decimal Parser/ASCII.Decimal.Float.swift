@@ -672,20 +672,7 @@
 #endif
 
 #if Parser
-    public import Byte
-
     extension ASCII.Decimal.Float {
-
-        @inlinable
-        static func slowPath(bytes: [Byte]) throws(Self.Error) -> Double {
-            var raw: [UInt8] = []
-            raw.reserveCapacity(bytes.count)
-            for byte in bytes {
-                raw.append(byte.bitPattern)
-            }
-            let string = Swift.String(decoding: raw, as: Swift.UTF8.self)
-            return try slowPath(string: string)
-        }
 
         @inlinable
         static func slowPath(string: Swift.String) throws(Self.Error) -> Double {

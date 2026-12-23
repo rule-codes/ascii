@@ -35,7 +35,7 @@
                 return try ASCII.Integer.parse(
                     &input,
                     as: T.self,
-                    radix: .hexadecimal,
+                    base: 16,
                     sign: sign,
                     count: count
                 )

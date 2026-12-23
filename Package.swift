@@ -53,6 +53,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/either", branch: "main"),
         .package(url: "https://github.com/rule-codes/iterator", branch: "main"),
         .package(url: "https://github.com/rule-codes/map", branch: "main"),
+        .package(url: "https://github.com/rule-codes/radix", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/parser",
             branch: "main",
@@ -97,6 +98,7 @@ let package = Package(
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Parser", package: "parser"),
+                .product(name: "Radix", package: "radix"),
                 .product(name: "Serializer", package: "serializer"),
             ],
             path: "Sources/ASCII"
@@ -114,6 +116,7 @@ let package = Package(
                 .product(name: "Either", package: "either"),
                 .product(name: "Map", package: "map"),
                 .product(name: "Parser", package: "parser"),
+                .product(name: "Radix", package: "radix"),
                 .product(name: "Serializer", package: "serializer"),
                 .product(name: "Tagged", package: "tagged"),
             ]
