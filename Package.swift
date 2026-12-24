@@ -13,6 +13,7 @@ let package = Package(
     ],
     products: [
         .library(name: "ASCII", targets: ["ASCII"]),
+        .library(name: "ASCII Code", targets: ["ASCII Code"]),
         .library(name: "ASCII Decimal Machine", targets: ["ASCII Decimal Machine"]),
         .library(name: "ASCII Parser Test Support", targets: ["ASCII Parser Test Support"]),
     ],
@@ -89,9 +90,16 @@ let package = Package(
             ]
         ),
         .target(
+            name: "ASCII Code",
+            dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Carrier", package: "carrier"),
+            ]
+        ),
+        .target(
             name: "ASCII",
             dependencies: [
-                .product(name: "Carrier", package: "carrier"),
+                .target(name: "ASCII Code"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Checkpoint", package: "checkpoint"),
                 .product(name: "Coder", package: "coder"),
@@ -102,6 +110,14 @@ let package = Package(
                 .product(name: "Serializer", package: "serializer"),
             ],
             path: "Sources/ASCII"
+        ),
+        .testTarget(
+            name: "ASCII Code Tests",
+            dependencies: [
+                .target(name: "ASCII Code"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Carrier", package: "carrier"),
+            ]
         ),
         .testTarget(
             name: "ASCII Tests",

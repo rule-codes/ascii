@@ -1,4 +1,4 @@
-import ASCII
+import ASCII_Code
 import Testing
 
 private let table1: [(UInt8, UInt8)] = [

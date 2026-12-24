@@ -1,6 +1,6 @@
 import Testing
 
-@testable import ASCII
+@testable import ASCII_Code
 
 enum `ASCII.Code Range Tests` {}
 
