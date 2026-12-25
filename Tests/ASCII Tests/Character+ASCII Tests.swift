@@ -1,6 +1,6 @@
 import Testing
 
-@testable import ASCII_Code
+@testable import ASCII
 
 enum `Character+ASCII Tests` {}
 
@@ -39,14 +39,14 @@ extension `Character+ASCII Tests`.`Characters expose ASCII conversion and classi
 
     @Suite
     struct `Characters recognize ASCII letters` {
-        @Test(arguments: Array(ASCII_Code::ASCII.Code.A.underlying...ASCII_Code::ASCII.Code.Z.underlying))
+        @Test(arguments: Array(ASCII::ASCII.Code.A.underlying...ASCII::ASCII.Code.Z.underlying))
         func `Uppercase letters A-Z are recognized`(ascii: UInt8) {
             let char = Character(UnicodeScalar(ascii))
             #expect(char.ascii.isLetter, "Character '\(char)' should be a letter")
             #expect(char.ascii.isUppercase, "Character '\(char)' should be uppercase")
         }
 
-        @Test(arguments: Array(ASCII_Code::ASCII.Code.a.underlying...ASCII_Code::ASCII.Code.z.underlying))
+        @Test(arguments: Array(ASCII::ASCII.Code.a.underlying...ASCII::ASCII.Code.z.underlying))
         func `Lowercase letters a-z are recognized`(ascii: UInt8) {
             let char = Character(UnicodeScalar(ascii))
             #expect(char.ascii.isLetter, "Character '\(char)' should be a letter")
@@ -93,14 +93,14 @@ extension `Character+ASCII Tests`.`Characters expose ASCII conversion and classi
 
     @Suite
     struct `Characters distinguish uppercase and lowercase letters` {
-        @Test(arguments: Array(ASCII_Code::ASCII.Code.A.underlying...ASCII_Code::ASCII.Code.Z.underlying))
+        @Test(arguments: Array(ASCII::ASCII.Code.A.underlying...ASCII::ASCII.Code.Z.underlying))
         func `Uppercase letters A-Z are recognized`(ascii: UInt8) {
             let char = Character(UnicodeScalar(ascii))
             #expect(char.ascii.isUppercase, "Character '\(char)' should be uppercase")
             #expect(!char.ascii.isLowercase, "Character '\(char)' should not be lowercase")
         }
 
-        @Test(arguments: Array(ASCII_Code::ASCII.Code.a.underlying...ASCII_Code::ASCII.Code.z.underlying))
+        @Test(arguments: Array(ASCII::ASCII.Code.a.underlying...ASCII::ASCII.Code.z.underlying))
         func `Lowercase letters a-z are recognized`(ascii: UInt8) {
             let char = Character(UnicodeScalar(ascii))
             #expect(char.ascii.isLowercase, "Character '\(char)' should be lowercase")

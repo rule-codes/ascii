@@ -10,12 +10,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/ascii", branch: "main")`
 - `.product(name: "ASCII", package: "ascii")`
+- `.product(name: "ASCII Grammar", package: "ascii")`
 - `.product(name: "ASCII Decimal Machine", package: "ascii")`
 - `.product(name: "ASCII Parser Test Support", package: "ascii")`
 
 ## Products
 
 - `ASCII` (library)
+- `ASCII Grammar` (library)
 - `ASCII Decimal Machine` (library)
 - `ASCII Parser Test Support` (library)
 

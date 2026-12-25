@@ -13,7 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "ASCII", targets: ["ASCII"]),
-        .library(name: "ASCII Code", targets: ["ASCII Code"]),
         .library(name: "ASCII Grammar", targets: ["ASCII Grammar"]),
         .library(name: "ASCII Decimal Machine", targets: ["ASCII Decimal Machine"]),
         .library(name: "ASCII Parser Test Support", targets: ["ASCII Parser Test Support"]),
@@ -91,7 +90,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "ASCII Code",
+            name: "ASCII",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Carrier", package: "carrier"),
@@ -100,7 +99,7 @@ let package = Package(
         .target(
             name: "ASCII Grammar",
             dependencies: [
-                .target(name: "ASCII Code"),
+                .target(name: "ASCII"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Checkpoint", package: "checkpoint"),
                 .product(name: "Coder", package: "coder"),
@@ -111,25 +110,16 @@ let package = Package(
                 .product(name: "Serializer", package: "serializer"),
             ]
         ),
-        .target(
-            name: "ASCII",
-            dependencies: [
-                .target(name: "ASCII Code"),
-                .target(name: "ASCII Grammar"),
-                .product(name: "Byte", package: "byte"),
-            ],
-            path: "Sources/ASCII"
-        ),
         .testTarget(
-            name: "ASCII Code Tests",
+            name: "ASCII Tests",
             dependencies: [
-                .target(name: "ASCII Code"),
+                .target(name: "ASCII"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Carrier", package: "carrier"),
             ]
         ),
         .testTarget(
-            name: "ASCII Tests",
+            name: "ASCII Grammar Tests",
             dependencies: [
                 .target(name: "ASCII Grammar"),
                 .target(name: "ASCII Parser Test Support"),

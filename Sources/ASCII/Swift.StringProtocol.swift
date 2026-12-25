@@ -3,19 +3,19 @@ public import Byte
 extension Swift.StringProtocol {
     public static func normalized<S: StringProtocol>(
         _ string: S,
-        to lineEnding: ASCII_Code::ASCII.Line.Ending
+        to lineEnding: ASCII::ASCII.Line.Ending
     ) -> S {
         .init(
-            decoding: ASCII_Code::ASCII.normalized(string.utf8, to: lineEnding),
+            decoding: ASCII::ASCII.normalized(string.utf8, to: lineEnding),
             as: UTF8.self
         )
     }
 
-    public func normalized(to lineEnding: ASCII_Code::ASCII.Line.Ending) -> Self {
+    public func normalized(to lineEnding: ASCII::ASCII.Line.Ending) -> Self {
         Self.normalized(self, to: lineEnding)
     }
 
-    public init(ascii lineEnding: ASCII_Code::ASCII.Line.Ending) {
+    public init(ascii lineEnding: ASCII::ASCII.Line.Ending) {
         let text: Swift.String =
             switch lineEnding {
             case .lf: "\n"
@@ -38,7 +38,7 @@ extension Swift.StringProtocol {
 
     @inlinable
     public init<Codes: Swift.Sequence>(ascii codes: Codes)
-    where Codes.Element == ASCII_Code::ASCII.Code {
+    where Codes.Element == ASCII::ASCII.Code {
         var text = ""
         text.reserveCapacity(codes.underestimatedCount)
         for code in codes {
