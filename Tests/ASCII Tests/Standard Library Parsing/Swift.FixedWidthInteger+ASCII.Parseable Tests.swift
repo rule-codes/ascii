@@ -1,6 +1,6 @@
 #if Parser
     import Byte
-    import ASCII
+    import ASCII_Grammar
     import Testing
 
     enum `FixedWidthInteger+Parseable Tests` {}

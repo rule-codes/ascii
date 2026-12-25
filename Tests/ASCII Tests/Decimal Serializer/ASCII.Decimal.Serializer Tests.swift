@@ -1,6 +1,6 @@
 #if Serializer
     import Serializer
-    import ASCII
+    import ASCII_Grammar
     import Testing
 
     enum `ASCII.Decimal.Serializer Tests` {}

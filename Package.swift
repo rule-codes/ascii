@@ -14,6 +14,7 @@ let package = Package(
     products: [
         .library(name: "ASCII", targets: ["ASCII"]),
         .library(name: "ASCII Code", targets: ["ASCII Code"]),
+        .library(name: "ASCII Grammar", targets: ["ASCII Grammar"]),
         .library(name: "ASCII Decimal Machine", targets: ["ASCII Decimal Machine"]),
         .library(name: "ASCII Parser Test Support", targets: ["ASCII Parser Test Support"]),
     ],
@@ -97,7 +98,7 @@ let package = Package(
             ]
         ),
         .target(
-            name: "ASCII",
+            name: "ASCII Grammar",
             dependencies: [
                 .target(name: "ASCII Code"),
                 .product(name: "Byte", package: "byte"),
@@ -108,6 +109,14 @@ let package = Package(
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Radix", package: "radix"),
                 .product(name: "Serializer", package: "serializer"),
+            ]
+        ),
+        .target(
+            name: "ASCII",
+            dependencies: [
+                .target(name: "ASCII Code"),
+                .target(name: "ASCII Grammar"),
+                .product(name: "Byte", package: "byte"),
             ],
             path: "Sources/ASCII"
         ),
@@ -122,7 +131,7 @@ let package = Package(
         .testTarget(
             name: "ASCII Tests",
             dependencies: [
-                .target(name: "ASCII"),
+                .target(name: "ASCII Grammar"),
                 .target(name: "ASCII Parser Test Support"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Byte", package: "byte"),
@@ -140,7 +149,7 @@ let package = Package(
         .target(
             name: "ASCII Parser Test Support",
             dependencies: [
-                .target(name: "ASCII")
+                .target(name: "ASCII Grammar")
             ],
             path: "Tests/ASCII Parser Test Support"
         ),

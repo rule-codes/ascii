@@ -1,5 +1,5 @@
 #if Parser
-    import ASCII
+    import ASCII_Grammar
     import Byte
     import Cursor
     import Either

@@ -1,5 +1,5 @@
 #if Parser
-    import ASCII
+    import ASCII_Grammar
     import ASCII_Parser_Test_Support
     import Byte
     import Cursor
