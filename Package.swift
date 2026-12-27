@@ -85,8 +85,12 @@ let package = Package(
             name: "ASCII Decimal Machine Tests",
             dependencies: [
                 .target(name: "ASCII Decimal Machine"),
-                .product(name: "Binary", package: "binary"),
-                .product(name: "Binary Parser", package: "binary"),
+                .product(name: "Binary", package: "binary", condition: .when(traits: ["Binary"])),
+                .product(
+                    name: "Binary Parser",
+                    package: "binary",
+                    condition: .when(traits: ["Binary"])
+                ),
             ]
         ),
         .target(
@@ -102,12 +106,16 @@ let package = Package(
                 .target(name: "ASCII"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Checkpoint", package: "checkpoint"),
-                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Radix", package: "radix"),
-                .product(name: "Serializer", package: "serializer"),
+                .product(
+                    name: "Serializer",
+                    package: "serializer",
+                    condition: .when(traits: ["Coder", "Serializer"])
+                ),
             ]
         ),
         .testTarget(
@@ -123,17 +131,25 @@ let package = Package(
             dependencies: [
                 .target(name: "ASCII Grammar"),
                 .target(name: "ASCII Parser Test Support"),
-                .product(name: "Binary", package: "binary"),
+                .product(
+                    name: "Binary",
+                    package: "binary",
+                    condition: .when(traits: ["Serializer"])
+                ),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Carrier", package: "carrier"),
-                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Either", package: "either"),
-                .product(name: "Map", package: "map"),
+                .product(name: "Map", package: "map", condition: .when(traits: ["Coder"])),
                 .product(name: "Parser", package: "parser"),
                 .product(name: "Radix", package: "radix"),
-                .product(name: "Serializer", package: "serializer"),
-                .product(name: "Tagged", package: "tagged"),
+                .product(
+                    name: "Serializer",
+                    package: "serializer",
+                    condition: .when(traits: ["Coder", "Serializer"])
+                ),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Coder"])),
             ]
         ),
         .target(
