@@ -71,7 +71,7 @@
   },
   {
     "place": "Sources/ASCII/ASCII.Namespace.swift owner call",
-    "digest": "6a97225e87612938-27ea64e3545ceae8",
+    "digest": "ef77ce85cad0f3cd-27ea64e3545ceae8",
     "claim": "safe",
     "reason": "The namespace is constrained to Owner.Underlying == UInt8, which leaves out every listed initializer that carries a UInt. The one initializer of this package behind the constraint is ASCII.Code.init, which refuses only a value from 0x80, and the mask on this line keeps the value below 0x80.",
     "writer": 9658
