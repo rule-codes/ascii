@@ -30,6 +30,18 @@ struct `ASCII.Hexadecimal Tests` {
     }
 
     @Test
+    func `every byte is two digits, the high half first`() {
+        for byte in UInt8.min ... .max {
+            let digits = String(byte, radix: 16)
+            let text = byte < 16 ? "0" + digits : digits
+            let lower = ASCII.Hexadecimal.codes(byte, case: .lower)
+            let upper = ASCII.Hexadecimal.codes(byte)
+            #expect([lower.high.underlying, lower.low.underlying] == Array(text.utf8))
+            #expect([upper.high.underlying, upper.low.underlying] == Array(text.uppercased().utf8))
+        }
+    }
+
+    @Test
     func `a code has a value only when it is a digit`() {
         for byte in UInt8(0)..<0x80 {
             let expected = Character(Unicode.Scalar(byte)).hexDigitValue.map(UInt8.init)

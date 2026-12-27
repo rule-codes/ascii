@@ -11,6 +11,11 @@ extension ASCII.Hexadecimal {
     }
 
     @inlinable
+    public static func codes(_ byte: UInt8, `case`: ASCII.Case = .upper) -> (high: ASCII.Code, low: ASCII.Code) {
+        (high: digit(byte >> 4, case: `case`), low: digit(byte & 0x0F, case: `case`))
+    }
+
+    @inlinable
     package static func digit(_ value: UInt8, `case`: ASCII.Case) -> ASCII.Code {
         guard value >= 10 else {
             return ASCII.Code(truncating: ASCII.Character.Graphic.`0` &+ value)

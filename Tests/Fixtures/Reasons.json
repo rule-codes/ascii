@@ -1,31 +1,31 @@
 [
   {
     "place": "Sources/ASCII/ASCII.Code.swift init precondition",
-    "digest": "cac7287b4be0dcb0-575fd2f55f92a2cc",
+    "digest": "cac7287b4be0dcb0-aed72dd648389e14",
     "claim": "precondition",
     "reason": "Carrier.Protocol fixes this signature: init(_ underlying: consuming UInt8) can neither fail nor return nothing, and a byte from 0x80 has no code. A caller that does not know its byte takes init(_: Byte), which throws. The test 'the first value past ASCII stops the process' holds the boundary.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-serializer/ASCII Serializer/ASCII.Serializer.swift append arithmetic",
-    "digest": "a8f0550bbf7e3325-9f0dedffbc081e69",
+    "digest": "a8f0550bbf7e3325-bd2162005ebcdb9f",
     "claim": "safe",
     "reason": "append(_:bits:to:) is not public, and its only callers, the binary, octal and hexadecimal serializers of this package, hand over the literals 1, 3 and 4 for bits, so the divisor is never zero. A loop in place of the division made the binary serializer 28% slower than before (43.7 ns to 55.8 ns a number, median of five).",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-serializer/Serializable ASCII/ASCII.Serializable where RawValue is String.swift serialize call",
-    "digest": "132d87385df212b4-1a6660fe77141bea",
+    "digest": "132d87385df212b4-38f7b8eef6588522",
     "claim": "precondition",
     "reason": "ASCII.Serializable.serialize(_:into:) is a protocol requirement that can neither fail nor return nothing, and a raw value with a character outside ASCII breaks what the conformance states. The test 'The String serializer traps for a raw value that is not ASCII' holds it.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII Grammar/Grammar/ASCII.Comment.swift consume unseen",
-    "digest": "8923de98ee01c009-0cc5c192040b441c",
+    "digest": "8923de98ee01c009-ee1fe1fdf7bd2c02",
     "claim": "safe",
     "reason": "withUTF8Buffer takes every StaticString, whether it holds a pointer or a single scalar, and hands over a buffer that is valid during the call. The parameter text is handed over as it came. The body walks the buffer with for-in and reads no index, and check.removeFirst() stands after the guard that binds check.first.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII Grammar/Grammar/ASCII.Comment.swift append unseen",
@@ -43,24 +43,24 @@
   },
   {
     "place": "Sources/ASCII/ASCII.Code.swift init call",
-    "digest": "f2e2d63b5e044a98-575fd2f55f92a2cc",
+    "digest": "f2e2d63b5e044a98-aed72dd648389e14",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, init(unchecked:): the caller states that the byte is below 0x80. init(_: Byte) beside it checks and throws. It stays public because other packages build codes from bytes they have already classified.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII/ASCII.Code.swift combined call",
-    "digest": "67b24cac2a6f9560-575fd2f55f92a2cc",
+    "digest": "67b24cac2a6f9560-aed72dd648389e14",
     "claim": "safe",
     "reason": "combined is internal, and its only callers are the operators &, | and ^ beside it. Each hands over the bits of two ASCII.Code.underlying values, and every initializer of ASCII.Code keeps those below 0x80, so bit 7 is clear in both and in the result. A mask here made a chain of these operators three times slower (0.26 ns to 0.78 ns an operation, median of five).",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII/ASCII.Code.swift init call",
-    "digest": "5e16c0e03158b0d8-575fd2f55f92a2cc",
+    "digest": "5e16c0e03158b0d8-aed72dd648389e14",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither fail nor return nothing, and a literal from 0x80 has no code. The test 'the first value past ASCII stops the process' holds the boundary.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII/ASCII.Decimal.swift _write index",
@@ -71,10 +71,10 @@
   },
   {
     "place": "Sources/ASCII/ASCII.Namespace.swift owner call",
-    "digest": "73b987e84369e3c2-4d2f2b4478329a30",
+    "digest": "6a97225e87612938-27ea64e3545ceae8",
     "claim": "safe",
     "reason": "The namespace is constrained to Owner.Underlying == UInt8, which leaves out every listed initializer that carries a UInt. The one initializer of this package behind the constraint is ASCII.Code.init, which refuses only a value from 0x80, and the mask on this line keeps the value below 0x80.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII/ASCII.Validation.swift _isAllASCIIFast unseen",
@@ -85,10 +85,10 @@
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-serializer/Serializable ASCII/ASCII.Serializable where RawValue is Byte array.swift serialize call",
-    "digest": "0d1c40e5edd492e1-0c80dbd371e861be",
+    "digest": "0d1c40e5edd492e1-3093f4de2422e3e6",
     "claim": "precondition",
     "reason": "ASCII.Serializable.serialize(_:into:) is a protocol requirement that can neither fail nor return nothing, and a raw value with a byte from 0x80 breaks what the conformance states. The test 'The byte array serializer traps for a raw value that is not ASCII' holds it.",
-    "writer": 9652
+    "writer": 9658
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-parser/ASCII Decimal Parser/ASCII.Decimal.Float.Parser.swift ASCII.Decimal.Float.Parser.parse condition",
