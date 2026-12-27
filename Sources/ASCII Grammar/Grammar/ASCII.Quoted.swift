@@ -15,7 +15,7 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            guard input.first == .ascii.quotationMark else {
+            guard let open = input.first, open == .ascii.quotationMark else {
                 throw .missingOpenQuote
             }
             input.removeFirst()
@@ -74,7 +74,7 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            guard input.first == .ascii.apostrophe else {
+            guard let open = input.first, open == .ascii.apostrophe else {
                 throw .missingOpenQuote
             }
             input.removeFirst()
@@ -112,7 +112,7 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            guard input.first == quote else {
+            guard let open = input.first, open == quote else {
                 throw .missingOpenQuote
             }
             input.removeFirst()
@@ -123,8 +123,7 @@
                 if byte == quote {
                     input.removeFirst()
 
-                    guard input.first == quote else {
-
+                    guard let next = input.first, next == quote else {
                         return String(decoding: result, as: UTF8.self)
                     }
                     result.append(quote)

@@ -13,50 +13,50 @@ extension Swift.Character.ASCII {
     @inlinable
     public func callAsFunction(case: ASCII::ASCII.Case) -> Character {
         guard character.utf8.count == 1, let byte = character.asciiValue else { return character }
-        let converted = ASCII.Case.Conversion.convert(ASCII.Code(byte), to: `case`)
+        let converted = ASCII.Case.Conversion.convert(ASCII.Code(truncating: byte), to: `case`)
         return Character(UnicodeScalar(converted.underlying))
     }
 
     @_transparent
     public var isWhitespace: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isWhitespace
+        return ASCII::ASCII.Classification.isWhitespace(value)
     }
 
     @_transparent
     public var isDigit: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isDigit
+        return ASCII::ASCII.Classification.isDigit(value)
     }
 
     @_transparent
     public var isLetter: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isLetter
+        return ASCII::ASCII.Classification.isLetter(value)
     }
 
     @inlinable
     public var isAlphanumeric: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isAlphanumeric
+        return ASCII::ASCII.Classification.isAlphanumeric(value)
     }
 
     @inlinable
     public var isHexDigit: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isHexDigit
+        return ASCII::ASCII.Classification.isHexDigit(value)
     }
 
     @_transparent
     public var isUppercase: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isUppercase
+        return ASCII::ASCII.Classification.isUppercase(value)
     }
 
     @_transparent
     public var isLowercase: Bool {
         guard let value = character.asciiValue else { return false }
-        return ASCII.Code(value).isLowercase
+        return ASCII::ASCII.Classification.isLowercase(value)
     }
 }
 

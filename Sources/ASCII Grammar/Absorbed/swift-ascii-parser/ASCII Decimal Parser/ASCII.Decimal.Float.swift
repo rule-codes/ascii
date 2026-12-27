@@ -12,9 +12,6 @@
         internal static let smallestPowerOfTen: Int = -342
 
         @usableFromInline
-        internal static let largestPowerOfTen: Int = 308
-
-        @usableFromInline
         internal static let powerOfFive128: [(high: UInt64, low: UInt64)] = [
             (high: 0xeef4_53d6_923b_d65a, low: 0x113f_aa29_06a1_3b3f),
             (high: 0x9558_b466_1b65_65f8, low: 0x4ac7_ca59_a424_c507),
@@ -675,11 +672,9 @@
     extension ASCII.Decimal.Float {
 
         @inlinable
-        static func slowPath(string: Swift.String) throws(Self.Error) -> Double {
-
-            guard let value = Swift.Double(string) else {
-                throw .overflow
-            }
+        static func slowPath(string: Swift.String) -> Double {
+            var value = Swift.Double.infinity
+            if let parsed = Swift.Double(string) { value = parsed }
             return value
         }
     }

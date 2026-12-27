@@ -32,12 +32,7 @@
             let start = input.checkpoint
             var consumed = 0
 
-            let signMark = input.checkpoint
-            guard let firstByte = input.next() else {
-                input.seek(to: signMark)
-                throw .empty
-            }
-
+            guard let firstByte = input.next() else { throw .empty }
             var negative = false
             let first = firstByte.bitPattern
             if first == 0x2D {
@@ -46,7 +41,7 @@
             } else if first == 0x2B {
                 consumed += 1
             } else {
-                input.seek(to: signMark)
+                input.seek(to: start)
             }
 
             if nonfinite == .accepted {
@@ -133,10 +128,7 @@
                     } else {
                         input.seek(to: expSignMark)
                     }
-                } else {
-                    input.seek(to: expSignMark)
                 }
-
                 var expValue = 0
                 var sawExpDigit = false
                 while true {
@@ -159,14 +151,13 @@
                     input.seek(to: beforeExp)
                     consumed = consumedBeforeExp
                 } else {
-                    explicitExp = expNegative ? -expValue : expValue
+                    explicitExp = expNegative ? 0 &- expValue : expValue
                 }
             } else {
                 input.seek(to: beforeExp)
             }
 
-            let q = explicitExp - nDigitsAfterPoint
-            let end = input.checkpoint
+            let q = explicitExp &- nDigitsAfterPoint
             func text() -> Swift.String {
                 input.seek(to: start)
                 var raw: [UInt8] = []
@@ -174,7 +165,6 @@
                 while raw.count < consumed, let byte = input.next() {
                     raw.append(byte.bitPattern)
                 }
-                input.seek(to: end)
                 return Swift.String(decoding: raw, as: Swift.UTF8.self)
             }
 
@@ -184,7 +174,7 @@
                     ASCII.Decimal.Float.clingerFastPath(negative: negative, mantissa: mantissa, q: q)
                     ?? ASCII.Decimal.Float.eiselLemire(negative: negative, mantissa: mantissa, q: q)
             } else {
-                value = try ASCII.Decimal.Float.slowPath(string: text())
+                value = ASCII.Decimal.Float.slowPath(string: text())
             }
             return ASCII.Decimal.Float.narrowed(value, text: text)
         }
@@ -219,9 +209,9 @@
             let first = span[i].bitPattern
             if first == 0x2D {
                 negative = true
-                i &+= 1
+                i += 1
             } else if first == 0x2B {
-                i &+= 1
+                i += 1
             }
 
             if nonfinite == .accepted {
@@ -229,13 +219,18 @@
                     ([0x69, 0x6E, 0x66, 0x69, 0x6E, 0x69, 0x74, 0x79] as [UInt8], T.infinity),
                     ([0x69, 0x6E, 0x66], T.infinity),
                     ([0x6E, 0x61, 0x6E], T.nan),
-                ] where end - i >= word.count {
-                    var matched = 0
-                    while matched < word.count, span[i + matched].bitPattern | 0x20 == word[matched] {
-                        matched &+= 1
+                ] {
+                    var next = i
+                    var matches = true
+                    for expected in word where matches {
+                        if next < end, span[next].bitPattern | 0x20 == expected {
+                            next += 1
+                        } else {
+                            matches = false
+                        }
                     }
-                    if matched == word.count {
-                        guard i + matched == end else { throw .malformed }
+                    if matches {
+                        guard next == end else { throw .malformed }
                         return negative ? -value : value
                     }
                 }
@@ -257,11 +252,11 @@
                 } else {
                     tooManyDigits = true
                 }
-                i &+= 1
+                i += 1
             }
 
             if i < end, span[i].bitPattern == 0x2E {
-                i &+= 1
+                i += 1
                 while i < end {
                     let b = span[i].bitPattern
                     guard b >= 0x30, b <= 0x39 else { break }
@@ -273,7 +268,7 @@
                         tooManyDigits = true
                     }
                     nDigitsAfterPoint &+= 1
-                    i &+= 1
+                    i += 1
                 }
             }
 
@@ -284,15 +279,15 @@
             if i < end {
                 let b = span[i].bitPattern
                 if b == 0x65 || b == 0x45 {
-                    i &+= 1
+                    i += 1
                     var expNegative = false
                     if i < end {
                         let s = span[i].bitPattern
                         if s == 0x2D {
                             expNegative = true
-                            i &+= 1
+                            i += 1
                         } else if s == 0x2B {
-                            i &+= 1
+                            i += 1
                         }
                     }
                     var expValue = 0
@@ -304,19 +299,19 @@
                         if expValue < 100_000 {
                             expValue = expValue &* 10 &+ Int(b &- 0x30)
                         }
-                        i &+= 1
+                        i += 1
                     }
                     if !sawExpDigit {
                         i = beforeExp
                     } else {
-                        explicitExp = expNegative ? -expValue : expValue
+                        explicitExp = expNegative ? 0 &- expValue : expValue
                     }
                 }
             }
 
             guard i == end else { throw .malformed }
 
-            let q = explicitExp - nDigitsAfterPoint
+            let q = explicitExp &- nDigitsAfterPoint
             func text() -> Swift.String {
                 var raw: [UInt8] = []
                 raw.reserveCapacity(end)
@@ -330,7 +325,7 @@
                     clingerFastPath(negative: negative, mantissa: mantissa, q: q)
                     ?? eiselLemire(negative: negative, mantissa: mantissa, q: q)
             } else {
-                value = try slowPath(string: text())
+                value = slowPath(string: text())
             }
             return narrowed(value, text: text)
         }
@@ -340,11 +335,6 @@
 
         @usableFromInline
         internal static let maxMantissaFastPath: UInt64 = 9_007_199_254_740_991
-
-        @usableFromInline
-        internal static let minExponentFastPath: Int = -22
-        @usableFromInline
-        internal static let maxExponentFastPath: Int = 22
 
         @usableFromInline
         internal static let exactPowersOfTen: [Double] = [
@@ -360,14 +350,14 @@
             q: Int
         ) -> Double? {
             guard mantissa <= maxMantissaFastPath else { return nil }
-            guard q >= minExponentFastPath, q <= maxExponentFastPath else { return nil }
-
+            let power = q < 0 ? 0 &- q : q
+            guard power >= 0, power < exactPowersOfTen.count else { return nil }
             let m = Double(mantissa)
             let value: Double
             if q >= 0 {
-                value = m * exactPowersOfTen[q]
+                value = m * exactPowersOfTen[power]
             } else {
-                value = m / exactPowersOfTen[-q]
+                value = m / exactPowersOfTen[power]
             }
             return negative ? -value : value
         }
@@ -393,22 +383,22 @@
         ) -> Double {
             var w = mantissa
 
-            if w == 0 || q < smallestPowerOfTen {
+            let tableIndex = q &- smallestPowerOfTen
+            if w == 0 || tableIndex < 0 {
                 return negative ? -0.0 : 0.0
             }
-            if q > largestPowerOfTen {
+
+            guard tableIndex < powerOfFive128.count else {
                 return negative ? -.infinity : .infinity
             }
-
             let lz = w.leadingZeroBitCount
             w <<= lz
 
-            let tableIndex = q - smallestPowerOfTen
             let factor = powerOfFive128[tableIndex]
 
             var (high, low) = w.multipliedFullWidth(by: factor.high)
 
-            let precisionMask: UInt64 = ~UInt64(0) >> (mantissaExplicitBits + 3)
+            let precisionMask: UInt64 = ~UInt64(0) >> (mantissaExplicitBits &+ 3)
             if (high & precisionMask) == precisionMask {
                 let (h2, _) = w.multipliedFullWidth(by: factor.low)
                 let newLow = low &+ h2
@@ -419,18 +409,18 @@
             }
 
             let upperBit = Int(high >> 63)
-            let shift = upperBit + 64 - mantissaExplicitBits - 3
+            let shift = upperBit &+ 64 &- mantissaExplicitBits &- 3
             var resultMantissa = high >> shift
 
             let powerOfQ = (((152170 &+ 65536) &* q) >> 16) &+ 63
-            var power2 = powerOfQ + upperBit - lz - minimumExponent
+            var power2 = powerOfQ &+ upperBit &- lz &- minimumExponent
 
             if power2 <= 0 {
-                if -power2 + 1 >= 64 {
+                if power2 <= -63 {
 
                     return negative ? -0.0 : 0.0
                 }
-                resultMantissa >>= UInt64(-power2 + 1)
+                resultMantissa >>= (1 &- power2)
                 resultMantissa &+= resultMantissa & 1
                 resultMantissa >>= 1
 

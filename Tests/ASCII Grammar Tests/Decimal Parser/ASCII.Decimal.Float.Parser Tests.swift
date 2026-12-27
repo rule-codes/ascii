@@ -317,4 +317,74 @@
             #expect(value == Double(text))
         }
     }
+
+    private func parseSpan(_ s: String, _ nonfinite: ASCII.Decimal.Float.Nonfinite) throws(ASCII.Decimal.Float.Error) -> Double {
+        let bytes = [Byte](utf8: s)
+        return try ASCII.Decimal.Float.parse(bytes.span, nonfinite: nonfinite)
+    }
+
+    extension `ASCII.Decimal.Float.Parser Tests`.`Edge Case` {
+
+        @Test(arguments: [
+            "9007199254740991", "9007199254740992", "9007199254740993", "9007199254740993e-22", "5e22", "5e-22",
+            "5e23", "5e-23", "1e308", "17976931348623157e292", "1.7976931348623158e308", "1.8e308", "1e309",
+            "2.2250738585072011e-308", "2.2250738585072012e-308", "2.2250738585072014e-308", "4.9e-324", "2.4e-324", "2.5e-324", "1e-342",
+            "1e-343", "9999999999999999999e-342", "9999999999999999999e308", "1e-999999999", "1e999999999", "0e999",
+            "12345678901234567890", "1234567890.12345678901", "0.00000000000000000000001", "-.5", "-5.", "+5.e3",
+            "4.503599627370497e15", "8.5e-5", "1e-5", "3e-310", "-1e-400",
+        ])
+        func `both ways to parse agree with the standard library to the last bit`(text: String) throws {
+            let expected = try #require(Double(text))
+            #expect(try parse(text).bitPattern == expected.bitPattern)
+            #expect(try parseSpan(text, .rejected).bitPattern == expected.bitPattern)
+        }
+
+        @Test
+        func `many mantissas and powers agree with the standard library to the last bit`() throws {
+            var state: UInt64 = 0x9E37_79B9_7F4A_7C15
+            for power in -345...312 {
+                state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+                let text = "\(state >> (state & 0x3F))e\(power)"
+                let expected = try #require(Double(text))
+                #expect(try parse(text).bitPattern == expected.bitPattern)
+                #expect(try parseSpan(text, .rejected).bitPattern == expected.bitPattern)
+            }
+        }
+
+        @Test(arguments: [
+            ("inf", Double.infinity), ("+INF", .infinity), ("-inf", -.infinity), ("Infinity", .infinity),
+            ("-INFINITY", -.infinity),
+        ])
+        func `a span holds an accepted word whole`(text: String, expected: Double) throws {
+            #expect(try parseSpan(text, .accepted) == expected)
+        }
+
+        @Test
+        func `a span refuses what is no number`() throws {
+            #expect(try parseSpan("NaN", .accepted).isNaN)
+            #expect(throws: ASCII.Decimal.Float.Error.empty) { try parseSpan("", .accepted) }
+            for text in ["infx", "infinit", "infinityx", "nanx", "1x", "1e", "1e+"] {
+                #expect(throws: ASCII.Decimal.Float.Error.malformed) { try parseSpan(text, .accepted) }
+            }
+            for text in ["in", "i", "na", "-", "+", ".", "inf", "nan"] {
+                #expect(throws: ASCII.Decimal.Float.Error.missingDigits) {
+                    try parseSpan(text, text.count == 3 ? .rejected : .accepted)
+                }
+            }
+        }
+
+        @Test(arguments: ["1e", "1e+", "1ex", "1e-x"])
+        func `an exponent without digits is left in the input`(text: String) throws {
+            var input = bytes(text)
+            #expect(try ASCII.Decimal.Float.Parser<Cursor, Double>().parse(&input) == 1)
+            #expect(input == bytes(text).dropFirst())
+        }
+
+        @Test
+        func `a number that needs its text again ends where it ended`() throws {
+            var input = bytes("12345678901234567890123,rest")
+            #expect(try ASCII.Decimal.Float.Parser<Cursor, Double>().parse(&input) == 1.2345678901234567890123e22)
+            #expect(input == bytes(",rest"))
+        }
+    }
 #endif

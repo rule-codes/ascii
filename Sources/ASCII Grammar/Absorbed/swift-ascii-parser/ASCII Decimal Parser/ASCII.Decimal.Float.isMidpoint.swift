@@ -6,11 +6,11 @@
             guard T.significandBitCount < Swift.Double.significandBitCount else { return false }
             let magnitude = value.magnitude
             guard magnitude.isFinite, magnitude != 0 else { return false }
-            let exponent = Swift.max(Int(magnitude.exponent), Int(T.leastNormalMagnitude.exponent))
-            guard exponent <= Int(T.greatestFiniteMagnitude.exponent) else { return false }
+            let exponent = Swift.max(Int(magnitude.exponent), Int(truncatingIfNeeded: T.leastNormalMagnitude.exponent))
+            guard exponent <= Int(truncatingIfNeeded: T.greatestFiniteMagnitude.exponent) else { return false }
             let unit = Swift.Double(
                 sign: .plus,
-                exponent: exponent - T.significandBitCount,
+                exponent: exponent &- T.significandBitCount,
                 significand: 1
             )
             let units = magnitude / unit

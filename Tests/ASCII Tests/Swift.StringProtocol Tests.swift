@@ -30,4 +30,10 @@ struct `Swift.StringProtocol Tests` {
         #expect(String(ascii: ASCII.Code.h.byte) == "h")
         #expect(String(ascii: Byte(bitPattern: 0x80)) == nil)
     }
+
+    @Test(arguments: [0, 1, 15, 16, 200])
+    func `ASCII bytes of any length become the same text`(count: Int) {
+        let text = String(repeating: "~", count: count)
+        #expect(String(ascii: text.utf8.map(Byte.init(bitPattern:))) == text)
+    }
 }

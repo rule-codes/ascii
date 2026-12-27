@@ -47,7 +47,7 @@
         ) throws(Failure) {
             let value = copy output
 
-            let padding: Int
+            var padding: Int
             var magnitude = value.magnitude
             var digits = 1
             while magnitude >= 10 {
@@ -76,8 +76,9 @@
             if value < 0 {
                 buffer.append(Byte(bitPattern: 0x2D))
             }
-            for _ in 0..<padding {
+            while padding > 0 {
                 buffer.append(Byte(bitPattern: 0x30))
+                padding -= 1
             }
             ASCII.Decimal.serialize(value.magnitude, into: &buffer)
         }

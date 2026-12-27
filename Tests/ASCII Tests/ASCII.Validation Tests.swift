@@ -21,4 +21,10 @@ struct `ASCII.Validation Tests` {
             #expect(!ASCII.Validation.isAllASCII(AnyCollection(other)))
         }
     }
+
+    @Test
+    func `a buffer without memory is all ASCII`() {
+        let buffer = unsafe UnsafeBufferPointer<UInt8>(start: nil, count: 0)
+        #expect(unsafe ASCII.isAllASCII(buffer))
+    }
 }

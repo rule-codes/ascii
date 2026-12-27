@@ -49,7 +49,7 @@
                     input.removeFirst()
                     count += 1
 
-                    if input.first == .ascii.lf {
+                    if let next = input.first, next == .ascii.lf {
                         input.removeFirst()
                     }
                 } else {
@@ -105,17 +105,10 @@
                 }
 
             case .vertical:
-                while let byte = input.first {
-                    if byte == .ascii.lf {
-                        input.removeFirst()
-                    } else if byte == .ascii.cr {
-                        input.removeFirst()
-                        if input.first == .ascii.lf {
-                            input.removeFirst()
-                        }
-                    } else {
-                        break
-                    }
+                while let byte = input.first,
+                    byte == .ascii.lf || byte == .ascii.cr
+                {
+                    input.removeFirst()
                 }
 
             case .any:

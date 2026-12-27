@@ -97,5 +97,37 @@
             #expect(count == 5)
             #expect(input.isEmpty)
         }
+
+        @Test(arguments: ["", "\n", "a", "\r", "\ra"])
+        func `CRLF refuses input without both characters and leaves it`(text: String) {
+            var input = text[...].utf8
+            #expect(throws: Parser.Match.Error.predicateFailed(description: "CRLF (\\r\\n)")) {
+                try ASCII.Newline.CRLF().parse(&input)
+            }
+            #expect(Substring(input) == text)
+        }
+
+        @Test(arguments: ["", "\n"])
+        func `CR refuses input that does not start with it`(text: String) {
+            var input = text[...].utf8
+            #expect(throws: Parser.Match.Error.predicateFailed(description: "CR (\\r)")) {
+                try ASCII.Newline.CR().parse(&input)
+            }
+        }
+
+        @Test(arguments: [("\ra", "a"), ("\r\na", "a"), ("\r\ra", "\ra"), ("\n\ra", "\ra"), ("\r", "")])
+        func `Any takes one line ending`(text: String, rest: String) throws {
+            var input = text[...].utf8
+            try ASCII.Newline.`Any`().parse(&input)
+            #expect(Substring(input) == rest)
+        }
+
+        @Test(arguments: ["", "a"])
+        func `Any refuses input that starts with no line ending`(text: String) {
+            var input = text[...].utf8
+            #expect(throws: Parser.Match.Error.predicateFailed(description: "newline")) {
+                try ASCII.Newline.`Any`().parse(&input)
+            }
+        }
     }
 #endif

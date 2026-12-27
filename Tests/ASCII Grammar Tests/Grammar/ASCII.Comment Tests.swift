@@ -99,5 +99,13 @@
             #expect(result == " final comment")
             #expect(input.isEmpty)
         }
+
+        @Test
+        func `Block with an empty opening nests nothing and ends`() throws {
+            let parser = ASCII.Comment.Block(open: "", close: ";", nestable: true)
+            var input = "abc;d"[...].utf8
+            #expect(try parser.parse(&input) == "abc")
+            #expect(Substring(input) == "d")
+        }
     }
 #endif

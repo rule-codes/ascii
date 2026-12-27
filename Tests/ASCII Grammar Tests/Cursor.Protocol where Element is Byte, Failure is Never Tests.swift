@@ -23,4 +23,12 @@ struct `Cursor.Protocol where Element is Byte, Failure is Never Tests` {
         #expect(input.upcoming() == nil)
         #expect(input.count == 2)
     }
+
+    @Test
+    func `A cursor at its end has no upcoming code and does not advance`() {
+        var input = [Byte]()[...]
+        #expect(input.upcoming() == nil)
+        let match = input.advance(past: .nul)
+        #expect(!match)
+    }
 }

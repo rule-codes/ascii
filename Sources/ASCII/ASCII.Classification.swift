@@ -5,77 +5,9 @@ extension ASCII {
 
 extension ASCII.Classification {
 
-    @usableFromInline
-    internal static let _digit: UInt8 = 0x01
-    @usableFromInline
-    internal static let _upper: UInt8 = 0x02
-    @usableFromInline
-    internal static let _lower: UInt8 = 0x04
-    @usableFromInline
-    internal static let _hexUpper: UInt8 = 0x08
-    @usableFromInline
-    internal static let _hexLower: UInt8 = 0x10
-    @usableFromInline
-    internal static let _whitespace: UInt8 = 0x20
-    @usableFromInline
-    internal static let _control: UInt8 = 0x40
-    @usableFromInline
-    internal static let _printable: UInt8 = 0x80
-
-    @usableFromInline
-    internal static let _classTable: [UInt8] = {
-        var table = [UInt8](repeating: 0, count: 128)
-
-        for i in (0x00...0x1F) {
-            table[i] = _control
-        }
-
-        table[0x7F] = _control
-
-        table[0x09] |= _whitespace
-        table[0x0A] |= _whitespace
-        table[0x0D] |= _whitespace
-        table[0x20] = _whitespace | _printable
-
-        for i in (0x21...0x7E) {
-            table[i] |= _printable
-        }
-
-        for i in (0x30...0x39) {
-            table[i] |= _digit
-        }
-
-        for i in (0x41...0x5A) {
-            table[i] |= _upper
-        }
-
-        for i in (0x61...0x7A) {
-            table[i] |= _lower
-        }
-
-        for i in (0x41...0x46) {
-            table[i] |= _hexUpper
-        }
-
-        for i in (0x61...0x66) {
-            table[i] |= _hexLower
-        }
-
-        return table
-    }()
-
-    @_transparent
-    @usableFromInline
-    internal static func _lookup(_ byte: UInt8) -> UInt8 {
-        byte < 128 ? _classTable[Int(byte)] : 0
-    }
-}
-
-extension ASCII.Classification {
-
     @_transparent
     public static func isWhitespace(_ byte: UInt8) -> Bool {
-        _lookup(byte) & _whitespace != 0
+        byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0D
     }
 
     @_transparent
@@ -100,8 +32,7 @@ extension ASCII.Classification {
 
     @_transparent
     public static func isHexDigit(_ byte: UInt8) -> Bool {
-        let flags = _lookup(byte)
-        return flags & (_digit | _hexUpper | _hexLower) != 0
+        isDigit(byte) || ((byte | 0x20) &- 0x61) < 6
     }
 
     @_transparent
@@ -121,8 +52,7 @@ extension ASCII.Classification {
 
     @_transparent
     public static func isAlphanumeric(_ byte: UInt8) -> Bool {
-        let flags = _lookup(byte)
-        return flags & (_digit | _upper | _lower) != 0
+        isDigit(byte) || isLetter(byte)
     }
 
     @_transparent
@@ -185,12 +115,6 @@ extension ASCII.Classification {
     public static func isAllUppercase<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
     where Bytes.Element == ASCII.Code {
         !bytes.contains { Self.isLowercase($0.underlying) }
-    }
-
-    @inlinable
-    public static func hasNonASCII<Bytes: Swift.Sequence>(_ bytes: Bytes) -> Bool
-    where Bytes.Element == ASCII.Code {
-        bytes.contains { $0.underlying >= 0x80 }
     }
 
     @inlinable

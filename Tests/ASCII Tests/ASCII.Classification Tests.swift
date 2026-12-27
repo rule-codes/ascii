@@ -36,11 +36,27 @@ struct `ASCII.Classification Tests` {
     }
 
     @Test
-    func `a sequence of codes holds no code outside ASCII`() {
-        let codes: [ASCII.Code] = [.nul, .max]
-        #expect(!ASCII.Classification.hasNonASCII(codes))
+    func `each byte is in exactly the classes the standard gives it`() {
+        for byte in UInt8.min...UInt8.max {
+            let isDigit = "0123456789".utf8.contains(byte)
+            let isUppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".utf8.contains(byte)
+            let isLowercase = "abcdefghijklmnopqrstuvwxyz".utf8.contains(byte)
+            let isHexDigit = "0123456789ABCDEFabcdef".utf8.contains(byte)
+            let isPunctuation = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~".utf8.contains(byte)
+            let isVisible = isDigit || isUppercase || isLowercase || isPunctuation
+            #expect(ASCII.Classification.isDigit(byte) == isDigit)
+            #expect(ASCII.Classification.isUppercase(byte) == isUppercase)
+            #expect(ASCII.Classification.isLowercase(byte) == isLowercase)
+            #expect(ASCII.Classification.isLetter(byte) == (isUppercase || isLowercase))
+            #expect(ASCII.Classification.isAlphanumeric(byte) == (isDigit || isUppercase || isLowercase))
+            #expect(ASCII.Classification.isHexDigit(byte) == isHexDigit)
+            #expect(ASCII.Classification.isPunctuation(byte) == isPunctuation)
+            #expect(ASCII.Classification.isVisible(byte) == isVisible)
+            #expect(ASCII.Classification.isPrintable(byte) == (isVisible || byte == 0x20))
+            #expect(ASCII.Classification.isWhitespace(byte) == " \t\n\r".utf8.contains(byte))
+            #expect(ASCII.Classification.isControl(byte) == (byte < 0x20 || byte == 0x7F))
+        }
     }
-
     @Test
     func `a hex digit is found among other codes`() {
         #expect(ASCII.Classification.hasHexDigit([ASCII.Code.z, .F]))

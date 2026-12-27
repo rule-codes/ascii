@@ -37,7 +37,7 @@ extension ASCII {
             }
 
         var result = [UInt8]()
-        result.reserveCapacity(bytes.count + (lineEnding == .crlf ? bytes.count / 10 : 0))
+        result.reserveCapacity(bytes.count &+ (lineEnding == .crlf ? bytes.count / 10 : 0))
 
         var iterator = bytes.makeIterator()
         var lookahead: UInt8? = iterator.next()

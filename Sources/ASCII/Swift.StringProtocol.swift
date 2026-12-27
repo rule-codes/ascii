@@ -27,13 +27,7 @@ extension Swift.StringProtocol {
 
     public init?(ascii bytes: [Byte]) {
         guard bytes.allSatisfy({ $0.bitPattern < 0x80 }) else { return nil }
-        let text = Swift.String(unsafeUninitializedCapacity: bytes.count) { buffer in
-            for (offset, byte) in bytes.enumerated() {
-                unsafe buffer[offset] = byte.bitPattern
-            }
-            return bytes.count
-        }
-        self.init(decoding: text.utf8, as: UTF8.self)
+        self = bytes.withUnsafeBytes { unsafe Self(decoding: $0, as: UTF8.self) }
     }
 
     @inlinable

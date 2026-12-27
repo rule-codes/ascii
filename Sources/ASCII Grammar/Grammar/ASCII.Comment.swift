@@ -48,13 +48,13 @@
             while !input.isEmpty {
 
                 if ASCII.Comment.consume(close, from: &input) {
-                    depth -= 1
+                    depth &-= 1
                     if depth == 0 {
                         return String(decoding: content, as: UTF8.self)
                     }
                     ASCII.Comment.append(close, to: &content)
-                } else if nestable && ASCII.Comment.consume(open, from: &input) {
-                    depth += 1
+                } else if nestable && open.utf8CodeUnitCount > 0 && ASCII.Comment.consume(open, from: &input) {
+                    depth &+= 1
                     ASCII.Comment.append(open, to: &content)
                 } else {
                     content.append(input.removeFirst())
@@ -72,7 +72,7 @@
             text.withUTF8Buffer { bytes in
                 var check = input
                 for unsafe expected in unsafe bytes {
-                    guard check.first == expected else { return false }
+                    guard let byte = check.first, byte == expected else { return false }
                     check.removeFirst()
                 }
                 input = check

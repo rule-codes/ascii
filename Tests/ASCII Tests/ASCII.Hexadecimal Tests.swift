@@ -14,4 +14,26 @@ struct `ASCII.Hexadecimal Tests` {
         #expect(ASCII.Hexadecimal.value(.e) == 14)
         #expect(ASCII.Hexadecimal.value(.g) == nil)
     }
+
+    @Test
+    func `the sixteen values and their digits are each other's inverse`() {
+        for value in UInt8(0)..<16 {
+            let text = String(value, radix: 16)
+            let lower = ASCII.Hexadecimal.code(value, case: .lower)
+            let upper = ASCII.Hexadecimal.code(value, case: .upper)
+            #expect(lower?.underlying == text.utf8.first)
+            #expect(upper?.underlying == text.uppercased().utf8.first)
+            #expect(lower.flatMap(ASCII.Hexadecimal.value) == value)
+            #expect(upper.flatMap(ASCII.Hexadecimal.value) == value)
+        }
+        #expect(ASCII.Hexadecimal.code(.max) == nil)
+    }
+
+    @Test
+    func `a code has a value only when it is a digit`() {
+        for byte in UInt8(0)..<0x80 {
+            let expected = Character(Unicode.Scalar(byte)).hexDigitValue.map(UInt8.init)
+            #expect(ASCII.Hexadecimal.value(ASCII.Code(byte)) == expected)
+        }
+    }
 }

@@ -35,9 +35,8 @@
                 return signedMagnitude.map(
                     { pair throws(Binary.Machine.Fault) -> T in
                         let (negative, magnitude) = pair
-                        if negative, magnitude == T.min.magnitude { return T.min }
-                        guard let value = T(exactly: magnitude) else { throw .outOfRange }
-                        return negative ? -value : value
+                        guard magnitude <= (negative ? T.min : T.max).magnitude else { throw .outOfRange }
+                        return T(truncatingIfNeeded: negative ? 0 &- magnitude : magnitude)
                     },
                     in: &builder
                 )
@@ -52,7 +51,7 @@
                 { byte throws(Binary.Machine.Fault) -> U in
                     let code = byte.bitPattern
                     guard (0x30...0x39).contains(code) else { throw .predicateFailed(byte: byte) }
-                    return U(code - 0x30)
+                    return U(truncatingIfNeeded: code &- 0x30)
                 },
                 in: &builder
             )

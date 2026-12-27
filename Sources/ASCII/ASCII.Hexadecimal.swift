@@ -7,22 +7,20 @@ extension ASCII.Hexadecimal {
 
     @inlinable
     public static func code(_ value: UInt8, `case`: ASCII.Case = .upper) -> ASCII.Code? {
-        switch value {
-        case 0...9:
-            return ASCII.Code(ASCII.Character.Graphic.`0` + value)
+        value < 16 ? digit(value, case: `case`) : nil
+    }
 
-        case 10...15:
-            switch `case` {
-            case .upper:
-                return ASCII.Code(ASCII.Character.Graphic.A + value - 10)
-
-            case .lower:
-                return ASCII.Code(ASCII.Character.Graphic.a + value - 10)
-            }
-
-        default:
-            return nil
+    @inlinable
+    package static func digit(_ value: UInt8, `case`: ASCII.Case) -> ASCII.Code {
+        guard value >= 10 else {
+            return ASCII.Code(truncating: ASCII.Character.Graphic.`0` &+ value)
         }
+        let first =
+            switch `case` {
+            case .upper: ASCII.Character.Graphic.A
+            case .lower: ASCII.Character.Graphic.a
+            }
+        return ASCII.Code(truncating: first &+ value &- 10)
     }
 }
 
@@ -30,19 +28,9 @@ extension ASCII.Hexadecimal {
 
     @inlinable
     public static func value(_ code: ASCII.Code) -> UInt8? {
-        let byte = code.underlying
-        switch byte {
-        case ASCII.Character.Graphic.`0`...ASCII.Character.Graphic.`9`:
-            return byte - ASCII.Character.Graphic.`0`
-
-        case ASCII.Character.Graphic.A...ASCII.Character.Graphic.F:
-            return byte - ASCII.Character.Graphic.A + 10
-
-        case ASCII.Character.Graphic.a...ASCII.Character.Graphic.f:
-            return byte - ASCII.Character.Graphic.a + 10
-
-        default:
-            return nil
-        }
+        let digit = code.underlying &- ASCII.Character.Graphic.`0`
+        guard digit > 9 else { return digit }
+        let letter = (code.underlying | 0x20) &- ASCII.Character.Graphic.a
+        return letter < 6 ? letter &+ 10 : nil
     }
 }

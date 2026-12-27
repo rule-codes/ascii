@@ -150,6 +150,18 @@ extension `Character+ASCII Tests`.`Characters expose ASCII conversion and classi
         }
 
         @Test
+        func `a character outside ASCII is in no class`() {
+            let character = Character("é").ascii
+            #expect(!character.isWhitespace)
+            #expect(!character.isDigit)
+            #expect(!character.isLetter)
+            #expect(!character.isAlphanumeric)
+            #expect(!character.isHexDigit)
+            #expect(!character.isUppercase)
+            #expect(!character.isLowercase)
+        }
+
+        @Test
         func `ASCII case conversion preserves non-letters`() {
             #expect(Character("5").ascii(case: .upper) == "5")
             #expect(Character(" ").ascii(case: .lower) == " ")

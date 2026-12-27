@@ -30,39 +30,49 @@ extension ASCII.Code {
     @inlinable
     public init(_ byte: Byte) throws(Self.Error) {
         guard byte.bitPattern < 0x80 else { throw .notASCII(byte: byte) }
-        self.init(byte.bitPattern)
+        self.init(truncating: byte.bitPattern)
     }
 
     @inlinable
     public init(unchecked byte: Byte) {
         self.init(byte.bitPattern)
     }
+
+    @inlinable
+    internal init(truncating byte: UInt8) {
+        self.underlying = byte & 0x7F
+    }
 }
 
 extension ASCII.Code {
 
     @inlinable
-    public static var zero: ASCII.Code { ASCII.Code(unchecked: Byte(bitPattern: 0x00)) }
+    public static var zero: ASCII.Code { ASCII.Code(0x00) }
 
     @inlinable
-    public static var max: ASCII.Code { ASCII.Code(unchecked: Byte(bitPattern: 0x7F)) }
+    public static var max: ASCII.Code { ASCII.Code(0x7F) }
 }
 
 extension ASCII.Code {
+
+    @inlinable
+    internal static func combined(_ value: UInt8) -> ASCII.Code {
+        ASCII.Code(value)
+    }
 
     @inlinable
     public static func & (lhs: ASCII.Code, rhs: ASCII.Code) -> ASCII.Code {
-        ASCII.Code(unchecked: Byte(bitPattern: lhs.underlying & rhs.underlying))
+        combined(lhs.underlying & rhs.underlying)
     }
 
     @inlinable
     public static func | (lhs: ASCII.Code, rhs: ASCII.Code) -> ASCII.Code {
-        ASCII.Code(unchecked: Byte(bitPattern: lhs.underlying | rhs.underlying))
+        combined(lhs.underlying | rhs.underlying)
     }
 
     @inlinable
     public static func ^ (lhs: ASCII.Code, rhs: ASCII.Code) -> ASCII.Code {
-        ASCII.Code(unchecked: Byte(bitPattern: lhs.underlying ^ rhs.underlying))
+        combined(lhs.underlying ^ rhs.underlying)
     }
 
     @inlinable
@@ -504,9 +514,7 @@ extension ASCII.Code: Swift.ExpressibleByIntegerLiteral {
     @_disfavoredOverload
     @inlinable
     public init(integerLiteral value: UInt8.IntegerLiteralType) {
-        let u = UInt8(integerLiteral: value)
-        precondition(u < 0x80)
-        self.init(unchecked: Byte(bitPattern: u))
+        self.init(UInt8(integerLiteral: value))
     }
 }
 

@@ -204,4 +204,30 @@ struct `ASCII.Code Tests` {
         #expect(ASCII.Code.A < ASCII.Code.B)
         #expect(Set<ASCII.Code>([.A, .A, .a]).count == 2)
     }
+
+    @Test
+    func `a code holds the largest ASCII value`() throws {
+        let literal: ASCII.Code = 0x7F
+        #expect(literal == .del)
+        #expect(ASCII.Code(0x7F as UInt8) == .del)
+        #expect(ASCII.Code(unchecked: Byte(bitPattern: 0x7F)) == .del)
+        #expect(try ASCII.Code(Byte(bitPattern: 0x7F)) == .del)
+        #expect(throws: ASCII.Code.Error.notASCII(byte: Byte(bitPattern: 0x80))) {
+            try ASCII.Code(Byte(bitPattern: 0x80))
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func `the first value past ASCII stops the process`() async {
+        await #expect(processExitsWith: .failure) { _ = ASCII.Code(0x80 as UInt8) }
+        await #expect(processExitsWith: .failure) { _ = ASCII.Code(unchecked: Byte(bitPattern: 0x80)) }
+        await #expect(processExitsWith: .failure) { _ = 0x80 as ASCII.Code }
+    }
+
+    @Test
+    func `a code is a hex digit as its character is`() {
+        for byte in UInt8(0)..<0x80 {
+            #expect(ASCII.Code(byte).isHexDigit == Character(Unicode.Scalar(byte)).isHexDigit)
+        }
+    }
 }

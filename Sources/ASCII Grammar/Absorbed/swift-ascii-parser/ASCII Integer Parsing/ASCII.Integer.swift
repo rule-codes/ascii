@@ -32,7 +32,6 @@
             var consumed = 0
             var negative = false
             if sign == .optional {
-                let mark = input.checkpoint
                 if let byte = input.next() {
                     switch byte.bitPattern {
                     case 0x2B: break
@@ -44,10 +43,8 @@
                         }
                         negative = true
 
-                    default: input.seek(to: mark)
+                    default: input.seek(to: start)
                     }
-                } else {
-                    input.seek(to: mark)
                 }
             }
             while true {
@@ -101,9 +98,9 @@
         @inlinable
         static func digit(_ byte: UInt8) -> Int? {
             switch byte {
-            case 0x30...0x39: Int(byte - 0x30)
-            case 0x41...0x5A: Int(byte - 0x37)
-            case 0x61...0x7A: Int(byte - 0x57)
+            case 0x30...0x39: Int(byte &- 0x30)
+            case 0x41...0x5A: Int(byte &- 0x37)
+            case 0x61...0x7A: Int(byte &- 0x57)
             default: nil
             }
         }

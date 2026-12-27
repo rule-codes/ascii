@@ -123,3 +123,46 @@ extension `ASCII.Decimal Tests` {
         #expect(ASCII.Decimal.value(.a) == nil)
     }
 }
+
+private func text<T: FixedWidthInteger>(_ value: T) -> String {
+    var bytes: [Byte] = []
+    ASCII.Decimal.serialize(value, into: &bytes)
+    var codes: [ASCII.Code] = []
+    ASCII.Decimal.serialize(value, into: &codes)
+    #expect(codes.map(\.byte) == bytes)
+    return String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+}
+
+extension `ASCII.Decimal Tests`.`Decimal serialization preserves full width integer values`
+    .`Integer extremes serialize without overflow`
+{
+
+    @Test
+    func `Every eight bit integer is written as the standard library writes it`() {
+        for value in Int8.min...Int8.max { #expect(text(value) == String(value)) }
+        for value in UInt8.min...UInt8.max { #expect(text(value) == String(value)) }
+    }
+
+    @Test
+    func `A wide integer keeps the zeros between its groups of nineteen digits`() {
+        let group: UInt128 = 10_000_000_000_000_000_000
+        let values: [UInt128] = [
+            0, 1, 9, 10, group - 1, group, group + 1, UInt128(UInt64.max), UInt128(UInt64.max) + 1,
+            group * 7 + 5, group * group - 1, group * group, group * group + 1, group * group * 3 + 8, .max - 1, .max,
+        ]
+        for value in values { #expect(text(value) == String(value)) }
+        for value: Int128 in [.min, .min + 1, -1, 0, .max] { #expect(text(value) == String(value)) }
+        for value: UInt64 in [.max, .max - 1, 0] { #expect(text(value) == String(value)) }
+    }
+
+    @Test
+    func `A digit and its value convert both ways`() {
+        for value in UInt8(0)...9 {
+            #expect(ASCII.Decimal.code(value)?.underlying == String(value).utf8.first)
+            #expect(ASCII.Decimal.code(value).flatMap(ASCII.Decimal.value) == value)
+        }
+        #expect(ASCII.Decimal.code(10) == nil)
+        #expect(ASCII.Decimal.value(.slash) == nil)
+        #expect(ASCII.Decimal.value(.colon) == nil)
+    }
+}

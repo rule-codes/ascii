@@ -17,4 +17,18 @@ struct `ASCII.Case.Conversion Tests` {
         #expect(ASCII.convert("AB", to: .upper) == "AB")
         #expect(ASCII.convert("Ab"[...], to: .lower) == "ab")
     }
+
+    @Test
+    func `each code converts as its character does`() {
+        for byte in UInt8(0)..<0x80 {
+            let code = ASCII.Code(byte)
+            let text = String(Unicode.Scalar(byte))
+            #expect(String(ascii: [code.uppercased()]) == text.uppercased())
+            #expect(String(ascii: [code.lowercased()]) == text.lowercased())
+            #expect(ASCII.convert([code], to: .upper) == [code.uppercased()])
+            #expect(ASCII.convert([code], to: .lower) == [code.lowercased()])
+            #expect(ASCII.convert(text, to: .upper) == text.uppercased())
+            #expect(ASCII.convert(text, to: .lower) == text.lowercased())
+        }
+    }
 }

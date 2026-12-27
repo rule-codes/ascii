@@ -14,7 +14,7 @@
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {
-            guard input.first == .ascii.lf else {
+            guard let first = input.first, first == .ascii.lf else {
                 throw .predicateFailed(description: "LF (\\n)")
             }
             input.removeFirst()
@@ -29,7 +29,7 @@
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {
-            guard input.first == .ascii.cr else {
+            guard let first = input.first, first == .ascii.cr else {
                 throw .predicateFailed(description: "CR (\\r)")
             }
             input.removeFirst()
@@ -44,19 +44,17 @@
 
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) {
-            guard input.first == .ascii.cr else {
-                throw .predicateFailed(description: "CRLF (\\r\\n)")
-            }
-
             var copy = input
-            copy.removeFirst()
-
-            guard copy.first == .ascii.lf else {
+            guard let first = copy.first, first == .ascii.cr else {
                 throw .predicateFailed(description: "CRLF (\\r\\n)")
             }
 
+            copy.removeFirst()
+            guard let second = copy.first, second == .ascii.lf else {
+                throw .predicateFailed(description: "CRLF (\\r\\n)")
+            }
+            copy.removeFirst()
             input = copy
-            input.removeFirst()
         }
     }
 
@@ -75,7 +73,7 @@
             if first == .ascii.cr {
 
                 input.removeFirst()
-                if input.first == .ascii.lf {
+                if let second = input.first, second == .ascii.lf {
                     input.removeFirst()
                 }
 

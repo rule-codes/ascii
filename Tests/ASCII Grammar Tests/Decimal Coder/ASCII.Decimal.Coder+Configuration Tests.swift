@@ -68,6 +68,13 @@
             }
 
             @Test
+            func `at most takes a value with as many digits`() throws {
+                var buffer: [Byte] = []
+                try Decimal(count: .atMost(2)).serialize(42, into: &buffer)
+                #expect(buffer == [Byte](utf8: "42"))
+            }
+
+            @Test
             func `canonicalization drops explicit plus and leading zeros`() throws {
                 let coder = Decimal()
                 var input = [Byte](utf8: "+0007!")[...]

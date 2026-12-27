@@ -72,5 +72,48 @@
             #expect(try ASCII.Integer.Parser<Cursor, Int>(radix: radix).parse(&input) == 5)
             #expect(input.count == 1)
         }
+
+        @Test(arguments: [
+            ("", ASCII.Integer.Error.noDigits), ("+", .noDigits), ("-", .invalidSign), ("-1", .invalidSign),
+            ("256", .overflow), ("990", .overflow), ("+256", .overflow),
+        ])
+        func `a refused number leaves the input where it was`(text: String, error: ASCII.Integer.Error) throws {
+            let bytes = [Byte](utf8: text)[...]
+            var input = bytes
+            let parser = ASCII.Integer.Parser<Cursor, UInt8>(radix: try #require(Radix(base: 10)), sign: .optional)
+            #expect(throws: error) { try parser.parse(&input) }
+            #expect(input == bytes)
+        }
+
+        @Test
+        func `a byte outside ASCII ends the number`() throws {
+            var input = [Byte(bitPattern: 0x37), Byte(bitPattern: 0xB2)][...]
+            let parser = ASCII.Integer.Parser<Cursor, UInt8>(radix: try #require(Radix(base: 10)))
+            #expect(try parser.parse(&input) == 7)
+            #expect(input.count == 1)
+        }
+
+        @Test
+        func `too few digits leave the input where it was`() throws {
+            let bytes = [Byte](utf8: "12x")[...]
+            var input = bytes
+            let parser = ASCII.Integer.Parser<Cursor, Int>(radix: try #require(Radix(base: 10)), count: .exactly(3))
+            #expect(throws: ASCII.Integer.Error.insufficientDigits) { try parser.parse(&input) }
+            #expect(input == bytes)
+        }
+
+        @Test
+        func `one digit of a large alphabet can be more than the integer holds`() throws {
+            let digits = (0x100..<0x1C7).compactMap(Unicode.Scalar.init) + ["a"]
+            let radix = try Radix(digits: digits)
+            let bytes = [Byte](utf8: "a")[...]
+            var narrow = bytes
+            var wide = bytes
+            #expect(throws: ASCII.Integer.Error.overflow) {
+                try ASCII.Integer.Parser<Cursor, Int8>(radix: radix).parse(&narrow)
+            }
+            #expect(narrow == bytes)
+            #expect(try ASCII.Integer.Parser<Cursor, Int>(radix: radix).parse(&wide) == 199)
+        }
     }
 #endif
