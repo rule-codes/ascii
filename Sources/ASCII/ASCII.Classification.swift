@@ -1,3 +1,5 @@
+public import Byte
+
 extension ASCII {
 
     public enum Classification {}
@@ -58,6 +60,64 @@ extension ASCII.Classification {
     @_transparent
     public static func isPunctuation(_ byte: UInt8) -> Bool {
         isVisible(byte) && !isAlphanumeric(byte)
+    }
+}
+
+extension ASCII.Classification {
+
+    @_transparent
+    public static func isWhitespace(_ byte: Byte) -> Bool {
+        isWhitespace(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isControl(_ byte: Byte) -> Bool {
+        isControl(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isVisible(_ byte: Byte) -> Bool {
+        isVisible(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isPrintable(_ byte: Byte) -> Bool {
+        isPrintable(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isDigit(_ byte: Byte) -> Bool {
+        isDigit(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isHexDigit(_ byte: Byte) -> Bool {
+        isHexDigit(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isLetter(_ byte: Byte) -> Bool {
+        isLetter(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isUppercase(_ byte: Byte) -> Bool {
+        isUppercase(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isLowercase(_ byte: Byte) -> Bool {
+        isLowercase(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isAlphanumeric(_ byte: Byte) -> Bool {
+        isAlphanumeric(byte.bitPattern)
+    }
+
+    @_transparent
+    public static func isPunctuation(_ byte: Byte) -> Bool {
+        isPunctuation(byte.bitPattern)
     }
 }
 

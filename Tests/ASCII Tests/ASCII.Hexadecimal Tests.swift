@@ -1,4 +1,5 @@
 import ASCII
+import Byte
 import Testing
 
 @Suite
@@ -46,6 +47,19 @@ struct `ASCII.Hexadecimal Tests` {
         for byte in UInt8(0)..<0x80 {
             let expected = Character(Unicode.Scalar(byte)).hexDigitValue.map(UInt8.init)
             #expect(ASCII.Hexadecimal.value(ASCII.Code(byte)) == expected)
+        }
+    }
+
+    @Test
+    func `an octet is two digits, and only a digit has a value`() {
+        for value in UInt8.min ... .max {
+            let byte = Byte(bitPattern: value)
+            let codes = ASCII.Hexadecimal.codes(byte)
+            #expect(codes == ASCII.Hexadecimal.codes(value))
+            #expect(ASCII.Hexadecimal.value(codes.high.byte) == value >> 4)
+            #expect(ASCII.Hexadecimal.value(codes.low.byte) == value & 0x0F)
+            let digit = value < 0x80 ? Character(Unicode.Scalar(value)).hexDigitValue.map(UInt8.init) : nil
+            #expect(ASCII.Hexadecimal.value(byte) == digit)
         }
     }
 }

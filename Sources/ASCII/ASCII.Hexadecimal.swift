@@ -1,3 +1,5 @@
+public import Byte
+
 extension ASCII {
 
     public enum Hexadecimal {}
@@ -33,9 +35,22 @@ extension ASCII.Hexadecimal {
 
     @inlinable
     public static func value(_ code: ASCII.Code) -> UInt8? {
-        let digit = code.underlying &- ASCII.Character.Graphic.`0`
+        value(code.byte)
+    }
+}
+
+extension ASCII.Hexadecimal {
+
+    @inlinable
+    public static func codes(_ byte: Byte, `case`: ASCII.Case = .upper) -> (high: ASCII.Code, low: ASCII.Code) {
+        codes(byte.bitPattern, case: `case`)
+    }
+
+    @inlinable
+    public static func value(_ byte: Byte) -> UInt8? {
+        let digit = byte.bitPattern &- 0x30
         guard digit > 9 else { return digit }
-        let letter = (code.underlying | 0x20) &- ASCII.Character.Graphic.a
+        let letter = (byte.bitPattern | 0x20) &- 0x61
         return letter < 6 ? letter &+ 10 : nil
     }
 }

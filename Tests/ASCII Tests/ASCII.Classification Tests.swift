@@ -1,4 +1,5 @@
 import ASCII
+import Byte
 import Testing
 
 @Suite
@@ -61,5 +62,23 @@ struct `ASCII.Classification Tests` {
     func `a hex digit is found among other codes`() {
         #expect(ASCII.Classification.hasHexDigit([ASCII.Code.z, .F]))
         #expect(!ASCII.Classification.hasHexDigit([ASCII.Code.z, .G]))
+    }
+
+    @Test
+    func `an octet is in the classes of its value`() {
+        for value in UInt8.min...UInt8.max {
+            let byte = Byte(bitPattern: value)
+            #expect(ASCII.Classification.isWhitespace(byte) == ASCII.Classification.isWhitespace(value))
+            #expect(ASCII.Classification.isControl(byte) == ASCII.Classification.isControl(value))
+            #expect(ASCII.Classification.isVisible(byte) == ASCII.Classification.isVisible(value))
+            #expect(ASCII.Classification.isPrintable(byte) == ASCII.Classification.isPrintable(value))
+            #expect(ASCII.Classification.isDigit(byte) == ASCII.Classification.isDigit(value))
+            #expect(ASCII.Classification.isHexDigit(byte) == ASCII.Classification.isHexDigit(value))
+            #expect(ASCII.Classification.isLetter(byte) == ASCII.Classification.isLetter(value))
+            #expect(ASCII.Classification.isUppercase(byte) == ASCII.Classification.isUppercase(value))
+            #expect(ASCII.Classification.isLowercase(byte) == ASCII.Classification.isLowercase(value))
+            #expect(ASCII.Classification.isAlphanumeric(byte) == ASCII.Classification.isAlphanumeric(value))
+            #expect(ASCII.Classification.isPunctuation(byte) == ASCII.Classification.isPunctuation(value))
+        }
     }
 }
