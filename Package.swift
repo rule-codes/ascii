@@ -70,6 +70,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
     ],
     targets: [
         .target(
@@ -150,6 +151,7 @@ let package = Package(
                     condition: .when(traits: ["Coder", "Serializer"])
                 ),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Coder"])),
+                .product(name: "Random", package: "random", condition: .when(traits: ["Parser"])),
             ]
         ),
         .target(

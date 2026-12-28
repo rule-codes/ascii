@@ -2,6 +2,7 @@
     import ASCII_Grammar
     import Byte
     import Cursor
+    import Random
     import Testing
 
     private typealias Cursor = ArraySlice<Byte>
@@ -21,19 +22,7 @@
         return [streamed, try ASCII.Decimal.Float.parse(storage.span, as: type, nonfinite: nonfinite)]
     }
 
-    private struct Generator: RandomNumberGenerator {
-        var state: UInt64
-
-        mutating func next() -> UInt64 {
-            state &+= 0x9E37_79B9_7F4A_7C15
-            var z = state
-            z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
-            z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
-            return z ^ (z >> 31)
-        }
-    }
-
-    private func randomText(_ generator: inout Generator, exponents: ClosedRange<Int>) -> String {
+    private func randomText(_ generator: inout Random.Splitmix64, exponents: ClosedRange<Int>) -> String {
         var text = Bool.random(using: &generator) ? "-" : ""
         for _ in 0..<Int.random(in: 1...24, using: &generator) {
             text += String(Int.random(in: 0...9, using: &generator))
@@ -108,7 +97,7 @@
 
             @Test(arguments: [UInt64(1), 2, 3])
             func `reads random text to Float16 as the standard library does`(_ seed: UInt64) throws {
-                var generator = Generator(state: seed)
+                var generator = Random.Splitmix64(seed: seed)
                 for _ in 0..<2_000 {
                     let text = randomText(&generator, exponents: -34...8)
                     try expectBits(text, try #require(Float16(text)))
@@ -118,7 +107,7 @@
 
         @Test(arguments: [UInt64(1), 2, 3])
         func `reads random text to Float and Double as the standard library does`(_ seed: UInt64) throws {
-            var generator = Generator(state: seed)
+            var generator = Random.Splitmix64(seed: seed)
             for _ in 0..<2_000 {
                 let narrow = randomText(&generator, exponents: -70...20)
                 try expectBits(narrow, try #require(Float(narrow)))
@@ -129,7 +118,7 @@
 
         @Test(arguments: [UInt64(4), 5])
         func `reads each halfway point of Float neighbours as the standard library does`(_ seed: UInt64) throws {
-            var generator = Generator(state: seed)
+            var generator = Random.Splitmix64(seed: seed)
             for _ in 0..<2_000 {
                 let lower = Float(bitPattern: UInt32.random(in: 0..<0x7F7F_FFFF, using: &generator))
                 let text = "\((Double(lower) + Double(lower.nextUp)) / 2)"
