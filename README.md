@@ -4,7 +4,7 @@ Use this package when you read or write bytes as ASCII text: naming characters b
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -13,6 +13,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "ASCII Grammar", package: "ascii")`
 - `.product(name: "ASCII Decimal Machine", package: "ascii")`
 - `.product(name: "ASCII Parser Test Support", package: "ascii")`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -42,6 +50,34 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `ASCII` (enum)
 - `ASCII.Binary` (enum)
+- `ASCII.Case` (enum)
+- `ASCII.Case.Conversion` (enum)
+- `ASCII.Character` (enum)
+- `ASCII.Character.Control` (enum)
+- `ASCII.Character.Graphic` (enum)
+- `ASCII.Classification` (enum)
+- `ASCII.Code` (struct)
+- `ASCII.Code.Error` (enum)
+- `ASCII.Code.Underlying` (typealias)
+- `ASCII.Decimal` (enum)
+- `ASCII.Digits` (enum)
+- `ASCII.Digits.Count` (enum)
+- `ASCII.Digits.Sign` (enum)
+- `ASCII.Hexadecimal` (enum)
+- `ASCII.Line` (enum)
+- `ASCII.Line.Ending` (enum)
+- `ASCII.Namespace` (enum)
+- `ASCII.Octal` (enum)
+- `ASCII.SPACE` (enum)
+- `ASCII.Validation` (enum)
+- `Character.ASCII` (struct)
+
+### ASCII_Decimal_Machine
+
+- `ASCII.Decimal.Machine` (enum)
+
+### ASCII_Grammar
+
 - `ASCII.Binary.Error` (enum)
 - `ASCII.Binary.Parser` (struct)
 - `ASCII.Binary.Parser.Body` (typealias)
@@ -52,15 +88,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Binary.Serializer.Buffer` (typealias)
 - `ASCII.Binary.Serializer.Failure` (typealias)
 - `ASCII.Binary.Serializer.Output` (typealias)
-- `ASCII.Case` (enum)
-- `ASCII.Case.Conversion` (enum)
-- `ASCII.Character` (enum)
-- `ASCII.Character.Control` (enum)
-- `ASCII.Character.Graphic` (enum)
-- `ASCII.Classification` (enum)
-- `ASCII.Code` (struct)
-- `ASCII.Code.Error` (enum)
-- `ASCII.Code.Underlying` (typealias)
 - `ASCII.Comment` (enum)
 - `ASCII.Comment.Block` (struct)
 - `ASCII.Comment.Block.Error` (enum)
@@ -71,7 +98,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Comment.Line.Failure` (typealias)
 - `ASCII.Comment.Line.Input` (typealias)
 - `ASCII.Comment.Line.Output` (typealias)
-- `ASCII.Decimal` (enum)
 - `ASCII.Decimal.Coder` (struct)
 - `ASCII.Decimal.Coder.Failure` (typealias)
 - `ASCII.Decimal.Coder.Output` (typealias)
@@ -92,10 +118,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Decimal.Serializer.Buffer` (typealias)
 - `ASCII.Decimal.Serializer.Failure` (typealias)
 - `ASCII.Decimal.Serializer.Output` (typealias)
-- `ASCII.Digits` (enum)
-- `ASCII.Digits.Count` (enum)
-- `ASCII.Digits.Sign` (enum)
-- `ASCII.Hexadecimal` (enum)
 - `ASCII.Hexadecimal.Error` (enum)
 - `ASCII.Hexadecimal.Parser` (struct)
 - `ASCII.Hexadecimal.Parser.Body` (typealias)
@@ -121,9 +143,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Integer.Parser.Body` (typealias)
 - `ASCII.Integer.Parser.Failure` (typealias)
 - `ASCII.Integer.Parser.Output` (typealias)
-- `ASCII.Line` (enum)
-- `ASCII.Line.Ending` (enum)
-- `ASCII.Namespace` (enum)
 - `ASCII.Newline` (enum)
 - `ASCII.Newline.Any` (struct)
 - `ASCII.Newline.Any.Failure` (typealias)
@@ -145,7 +164,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Newline.Line.Failure` (typealias)
 - `ASCII.Newline.Line.Input` (typealias)
 - `ASCII.Newline.Line.Output` (typealias)
-- `ASCII.Octal` (enum)
 - `ASCII.Octal.Error` (enum)
 - `ASCII.Octal.Parser` (struct)
 - `ASCII.Octal.Parser.Body` (typealias)
@@ -173,10 +191,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Quoted.Single.Failure` (typealias)
 - `ASCII.Quoted.Single.Input` (typealias)
 - `ASCII.Quoted.Single.Output` (typealias)
-- `ASCII.SPACE` (enum)
 - `ASCII.Serializable` (protocol)
 - `ASCII.Serializer` (enum)
-- `ASCII.Validation` (enum)
 - `ASCII.Whitespace` (enum)
 - `ASCII.Whitespace.Any` (struct)
 - `ASCII.Whitespace.Any.Failure` (typealias)
@@ -195,8 +211,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ASCII.Whitespace.Vertical.Failure` (typealias)
 - `ASCII.Whitespace.Vertical.Input` (typealias)
 - `ASCII.Whitespace.Vertical.Output` (typealias)
-- `Character.ASCII` (struct)
-
-### ASCII_Decimal_Machine
-
-- `ASCII.Decimal.Machine` (enum)
