@@ -667,15 +667,3 @@
         ]
     }
 #endif
-
-#if Parser
-    extension ASCII.Decimal.Float {
-
-        @inlinable
-        static func slowPath(string: Swift.String) -> Double {
-            var value = Swift.Double.infinity
-            if let parsed = Swift.Double(string) { value = parsed }
-            return value
-        }
-    }
-#endif

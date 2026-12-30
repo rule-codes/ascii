@@ -1,4 +1,6 @@
 #if Parser
+    public import Byte
+
     extension ASCII.Decimal.Float {
 
         @inlinable
@@ -18,9 +20,9 @@
         }
 
         @inlinable
-        static func narrowed<T: Value>(_ value: Swift.Double, text: () -> Swift.String) -> T {
-            if isMidpoint(value, in: T.self), let exact = T(text()) {
-                return exact
+        static func narrowed<T: Value>(_ value: Swift.Double, text: () -> [Byte]) -> T {
+            if isMidpoint(value, in: T.self) {
+                return T(Exact.leaving(midpoint: value, toward: text()))
             }
             return T(value)
         }

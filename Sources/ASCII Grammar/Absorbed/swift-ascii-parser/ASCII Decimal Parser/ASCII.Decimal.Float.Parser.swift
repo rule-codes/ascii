@@ -158,14 +158,14 @@
             }
 
             let q = explicitExp &- nDigitsAfterPoint
-            func text() -> Swift.String {
+            func text() -> [Byte] {
                 input.seek(to: start)
-                var raw: [UInt8] = []
+                var raw: [Byte] = []
                 raw.reserveCapacity(consumed)
                 while raw.count < consumed, let byte = input.next() {
-                    raw.append(byte.bitPattern)
+                    raw.append(byte)
                 }
-                return Swift.String(decoding: raw, as: Swift.UTF8.self)
+                return raw
             }
 
             let value: Swift.Double
@@ -174,7 +174,7 @@
                     ASCII.Decimal.Float.clingerFastPath(negative: negative, mantissa: mantissa, q: q)
                     ?? ASCII.Decimal.Float.eiselLemire(negative: negative, mantissa: mantissa, q: q)
             } else {
-                value = ASCII.Decimal.Float.slowPath(string: text())
+                value = ASCII.Decimal.Float.Exact.value(of: text())
             }
             return ASCII.Decimal.Float.narrowed(value, text: text)
         }
@@ -312,11 +312,11 @@
             guard i == end else { throw .malformed }
 
             let q = explicitExp &- nDigitsAfterPoint
-            func text() -> Swift.String {
-                var raw: [UInt8] = []
+            func text() -> [Byte] {
+                var raw: [Byte] = []
                 raw.reserveCapacity(end)
-                for j in (0..<end) { raw.append(span[j].bitPattern) }
-                return Swift.String(decoding: raw, as: Swift.UTF8.self)
+                for j in (0..<end) { raw.append(span[j]) }
+                return raw
             }
 
             let value: Swift.Double
@@ -325,7 +325,7 @@
                     clingerFastPath(negative: negative, mantissa: mantissa, q: q)
                     ?? eiselLemire(negative: negative, mantissa: mantissa, q: q)
             } else {
-                value = slowPath(string: text())
+                value = Exact.value(of: text())
             }
             return narrowed(value, text: text)
         }

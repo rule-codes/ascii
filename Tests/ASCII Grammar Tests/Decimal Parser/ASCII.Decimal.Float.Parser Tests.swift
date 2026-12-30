@@ -387,4 +387,18 @@
             #expect(input == bytes(",rest"))
         }
     }
+
+    extension `ASCII.Decimal.Float.Parser Tests`.`Edge Case` {
+
+        @Test(arguments: [
+            ("94999388888888888888888888888888388056994880.84880349992399", 0x4911_0A28_731F_D6F4 as UInt64),
+            ("90999388888188888800000000000000000000000000.00000000000000", 0x4910_527C_ACF8_47E4),
+            ("-94999388888888888888888888888888388056994880.84880349992399", 0xC911_0A28_731F_D6F4),
+        ])
+        func `a long number the standard library stops on is read`(text: String, bits: UInt64) throws {
+            let storage = [Byte](utf8: text)
+            #expect(try ASCII.Decimal.Float.parse(storage.span).bitPattern == bits)
+            #expect(try parse(text).bitPattern == bits)
+        }
+    }
 #endif
