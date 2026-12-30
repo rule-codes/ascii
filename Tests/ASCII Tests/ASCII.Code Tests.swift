@@ -195,7 +195,12 @@ struct `ASCII.Code Tests` {
         #expect(ASCII.Code.A.lowercased() == .a)
         #expect(ASCII.Code.a.uppercased() == .A)
         #expect(ASCII.Code.`1`.uppercased() == .`1`)
-        #expect(ASCII.Code.a(case: .upper) == UInt8(ascii: "A"))
+        #expect(ASCII.Code.a(case: .upper) == .A)
+    }
+
+    @Test
+    func `a carriage return and a line feed stand in that order`() {
+        #expect(ASCII.Code.crlf == [.cr, .lf])
     }
 
     @Test

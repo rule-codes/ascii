@@ -1,8 +1,10 @@
+public import Byte
+
 extension Swift.Character.ASCII {
 
     @inlinable
-    public static func unchecked(_ byte: UInt8) -> Character {
-        Character(UnicodeScalar(byte))
+    public static func unchecked(_ byte: Byte) -> Character {
+        Character(UnicodeScalar(byte.bitPattern))
     }
 
     @inlinable
@@ -79,9 +81,9 @@ extension Swift.Character {
 extension Swift.Character {
 
     @inlinable
-    public init?(ascii byte: UInt8) {
-        guard byte <= 0x7F else { return nil }
-        self.init(UnicodeScalar(byte))
+    public init?(ascii byte: Byte) {
+        guard byte.bitPattern <= 0x7F else { return nil }
+        self.init(UnicodeScalar(byte.bitPattern))
     }
 }
 

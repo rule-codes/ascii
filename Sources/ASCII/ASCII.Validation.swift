@@ -1,3 +1,5 @@
+public import Byte
+
 extension ASCII {
 
     public enum Validation {}
@@ -10,10 +12,15 @@ extension ASCII.Validation {
         byte <= 0x7F
     }
 
+    @_transparent
+    public static func isASCII(_ byte: Byte) -> Bool {
+        isASCII(byte.bitPattern)
+    }
+
     @inlinable
     public static func isAllASCII<C: Swift.Collection>(
         _ bytes: C
-    ) -> Bool where C.Element == UInt8 {
+    ) -> Bool where C.Element == Byte {
 
         if let result = bytes.withContiguousStorageIfAvailable({ unsafe _isAllASCIIFast($0) }) {
             return result
@@ -23,7 +30,7 @@ extension ASCII.Validation {
     }
 
     @usableFromInline
-    internal static func _isAllASCIIFast(_ buffer: UnsafeBufferPointer<UInt8>) -> Bool {
+    internal static func _isAllASCIIFast(_ buffer: UnsafeBufferPointer<Byte>) -> Bool {
         guard let base = buffer.baseAddress else { return true }
         let count = buffer.count
 
@@ -39,7 +46,7 @@ extension ASCII.Validation {
         }
 
         while i < count {
-            if unsafe base[i] > 0x7F {
+            if unsafe base[i].bitPattern > 0x7F {
                 return false
             }
             i += 1
@@ -52,14 +59,14 @@ extension ASCII.Validation {
 extension ASCII {
 
     @_transparent
-    public static func isASCII(_ byte: UInt8) -> Bool {
+    public static func isASCII(_ byte: Byte) -> Bool {
         Validation.isASCII(byte)
     }
 
     @inlinable
     public static func isAllASCII<C: Swift.Collection>(
         _ bytes: C
-    ) -> Bool where C.Element == UInt8 {
+    ) -> Bool where C.Element == Byte {
         Validation.isAllASCII(bytes)
     }
 }

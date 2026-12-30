@@ -1,3 +1,4 @@
+import Byte
 import Testing
 
 @testable import ASCII
@@ -184,32 +185,32 @@ extension `Character+ASCII Tests`.`Characters expose ASCII conversion and classi
     struct `Characters are constructed from ASCII bytes` {
         @Test
         func `ASCII initialization creates character from valid byte`() {
-            #expect(Character(ascii: 0x41) == "A")
-            #expect(Character(ascii: 0x61) == "a")
-            #expect(Character(ascii: 0x30) == "0")
+            #expect(Character(ascii: Byte(bitPattern: 0x41)) == "A")
+            #expect(Character(ascii: Byte(bitPattern: 0x61)) == "a")
+            #expect(Character(ascii: Byte(bitPattern: 0x30)) == "0")
         }
 
         @Test
         func `ASCII initialization returns nil for non-ASCII byte`() {
-            #expect(Character(ascii: 0xFF) == nil)
-            #expect(Character(ascii: 0x80) == nil)
+            #expect(Character(ascii: Byte(bitPattern: 0xFF)) == nil)
+            #expect(Character(ascii: Byte(bitPattern: 0x80)) == nil)
         }
 
         @Test(arguments: Array(0x00...0x7F))
         func `ASCII initialization works for all ASCII bytes`(byte: UInt8) {
-            #expect(Character(ascii: byte) != nil)
+            #expect(Character(ascii: Byte(bitPattern: byte)) != nil)
         }
 
         @Test
         func `Unchecked creates character without validation`() {
-            #expect(Character.ascii.unchecked(0x41) == "A")
-            #expect(Character.ascii.unchecked(0x61) == "a")
+            #expect(Character.ascii.unchecked(Byte(bitPattern: 0x41)) == "A")
+            #expect(Character.ascii.unchecked(Byte(bitPattern: 0x61)) == "a")
         }
 
         @Test
         func `ASCII characters survive conversion to UInt8 and back`() {
             let original: Character = "X"
-            let byte = original.asciiValue!
+            let byte = Byte(bitPattern: original.asciiValue!)
             let restored = Character(ascii: byte)!
             #expect(restored == original)
         }

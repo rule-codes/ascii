@@ -5,11 +5,6 @@ extension ASCII.Case {
 
 extension ASCII.Case.Conversion {
 
-    public static let offset: UInt8 = 0x20
-}
-
-extension ASCII.Case.Conversion {
-
     @_transparent
     public static func convert(_ code: ASCII.Code, to case: ASCII.Case) -> ASCII.Code {
         let byte = code.underlying

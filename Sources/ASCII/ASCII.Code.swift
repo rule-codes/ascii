@@ -17,8 +17,8 @@ extension ASCII {
 
 extension ASCII.Code {
     @inlinable
-    public func callAsFunction(case: ASCII.Case) -> UInt8 {
-        ASCII.Case.Conversion.convert(self, to: `case`).underlying
+    public func callAsFunction(case: ASCII.Case) -> ASCII.Code {
+        ASCII.Case.Conversion.convert(self, to: `case`)
     }
 }
 
@@ -235,6 +235,8 @@ extension ASCII.Code {
     public static var us: ASCII.Code { ASCII.Code(0x1F) }
 
     public static var del: ASCII.Code { ASCII.Code(0x7F) }
+
+    public static var crlf: [ASCII.Code] { [.cr, .lf] }
 }
 
 extension ASCII.Code {

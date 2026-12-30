@@ -20,12 +20,12 @@ extension ASCII.Hexadecimal {
     @inlinable
     package static func digit(_ value: UInt8, `case`: ASCII.Case) -> ASCII.Code {
         guard value >= 10 else {
-            return ASCII.Code(truncating: ASCII.Character.Graphic.`0` &+ value)
+            return ASCII.Code(truncating: 0x30 &+ value)
         }
-        let first =
+        let first: UInt8 =
             switch `case` {
-            case .upper: ASCII.Character.Graphic.A
-            case .lower: ASCII.Character.Graphic.a
+            case .upper: 0x41
+            case .lower: 0x61
             }
         return ASCII.Code(truncating: first &+ value &- 10)
     }

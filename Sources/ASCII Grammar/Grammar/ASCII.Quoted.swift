@@ -112,7 +112,8 @@
         @inlinable
         public func parse(_ input: inout Input) throws(Failure) -> Output {
 
-            guard let open = input.first, open == quote else {
+            let mark = quote.underlying
+            guard let open = input.first, open == mark else {
                 throw .missingOpenQuote
             }
             input.removeFirst()
@@ -120,13 +121,13 @@
             var result: [UInt8] = []
 
             while let byte = input.first {
-                if byte == quote {
+                if byte == mark {
                     input.removeFirst()
 
-                    guard let next = input.first, next == quote else {
+                    guard let next = input.first, next == mark else {
                         return String(decoding: result, as: UTF8.self)
                     }
-                    result.append(quote)
+                    result.append(mark)
                     input.removeFirst()
                 } else {
                     result.append(byte)

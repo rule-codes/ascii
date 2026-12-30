@@ -5,10 +5,15 @@ extension Swift.StringProtocol {
         _ string: S,
         to lineEnding: ASCII::ASCII.Line.Ending
     ) -> S {
-        .init(
-            decoding: ASCII::ASCII.normalized(string.utf8, to: lineEnding),
-            as: UTF8.self
-        )
+        let bytes = string.utf8.lazy.map(Byte.init(bitPattern:))
+        let cr = ASCII::ASCII.Code.cr.byte
+        let lf = ASCII::ASCII.Code.lf.byte
+        guard bytes.contains(where: { $0 == cr || $0 == lf }) else {
+            return S(decoding: string.utf8, as: UTF8.self)
+        }
+        return ASCII::ASCII.normalized(bytes, to: lineEnding).withUnsafeBytes {
+            unsafe S(decoding: $0, as: UTF8.self)
+        }
     }
 
     public func normalized(to lineEnding: ASCII::ASCII.Line.Ending) -> Self {

@@ -1,10 +1,6 @@
+public import Byte
+
 public enum ASCII {}
-
-extension ASCII {
-}
-
-extension ASCII {
-}
 
 extension ASCII {
 
@@ -21,26 +17,26 @@ extension ASCII {
     public static func normalized<C: Swift.Collection>(
         _ bytes: C,
         to lineEnding: ASCII.Line.Ending
-    ) -> [UInt8] where C.Element == UInt8 {
+    ) -> [Byte] where C.Element == Byte {
 
-        let cr = ASCII.Character.Control.cr
-        let lf = ASCII.Character.Control.lf
+        let cr = ASCII.Code.cr.byte
+        let lf = ASCII.Code.lf.byte
         if !bytes.contains(where: { $0 == cr || $0 == lf }) {
             return Array(bytes)
         }
 
-        let target: [UInt8] =
+        let target: [Byte] =
             switch lineEnding {
             case .lf: [lf]
             case .cr: [cr]
             case .crlf: [cr, lf]
             }
 
-        var result = [UInt8]()
+        var result = [Byte]()
         result.reserveCapacity(bytes.count &+ (lineEnding == .crlf ? bytes.count / 10 : 0))
 
         var iterator = bytes.makeIterator()
-        var lookahead: UInt8? = iterator.next()
+        var lookahead: Byte? = iterator.next()
 
         while let byte = lookahead {
             lookahead = iterator.next()
