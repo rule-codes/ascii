@@ -1,94 +1,94 @@
 [
   {
     "place": "Sources/ASCII/ASCII.Code.swift init precondition",
-    "digest": "cac7287b4be0dcb0-aed72dd648389e14",
+    "digest": "837bf281140b5ea5-1bb7d5a16cd69fe0",
     "claim": "precondition",
     "reason": "Carrier.Protocol fixes this signature: init(_ underlying: consuming UInt8) can neither fail nor return nothing, and a byte from 0x80 has no code. A caller that does not know its byte takes init(_: Byte), which throws. The test 'the first value past ASCII stops the process' holds the boundary.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-serializer/ASCII Serializer/ASCII.Serializer.swift append arithmetic",
-    "digest": "a8f0550bbf7e3325-bd2162005ebcdb9f",
+    "digest": "1fc179d6cad379f8-c5d926b942561d47",
     "claim": "safe",
     "reason": "append(_:bits:to:) is not public, and its only callers, the binary, octal and hexadecimal serializers of this package, hand over the literals 1, 3 and 4 for bits, so the divisor is never zero. A loop in place of the division made the binary serializer 28% slower than before (43.7 ns to 55.8 ns a number, median of five).",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-serializer/Serializable ASCII/ASCII.Serializable where RawValue is String.swift serialize call",
-    "digest": "132d87385df212b4-38f7b8eef6588522",
+    "digest": "a2630d142549e0dc-1bb7d5a16cd69fe0",
     "claim": "precondition",
     "reason": "ASCII.Serializable.serialize(_:into:) is a protocol requirement that can neither fail nor return nothing, and a raw value with a character outside ASCII breaks what the conformance states. The test 'The String serializer traps for a raw value that is not ASCII' holds it.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII Grammar/Grammar/ASCII.Comment.swift consume unseen",
-    "digest": "8923de98ee01c009-ee1fe1fdf7bd2c02",
+    "digest": "f05701492c19ab90-a14b93443ca6e738",
     "claim": "safe",
     "reason": "withUTF8Buffer takes every StaticString, whether it holds a pointer or a single scalar, and hands over a buffer that is valid during the call. The parameter text is handed over as it came. The body walks the buffer with for-in and reads no index, and check.removeFirst() stands after the guard that binds check.first.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII Grammar/Grammar/ASCII.Comment.swift append unseen",
-    "digest": "c7c37a55645e98e5-9ad36b399642bd78",
+    "digest": "1ccc6cf39b6d2eac-ff1ed1a2f8f43886",
     "claim": "safe",
     "reason": "withUTF8Buffer takes every StaticString, whether it holds a pointer or a single scalar, and hands over a buffer that is valid during the call. The parameter text is handed over as it came, and the body only appends the whole buffer to an array.",
-    "writer": 9652
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Case.Conversion.swift convert unseen",
-    "digest": "266916c109ffb060-ec9f95de3b07f70c",
+    "digest": "c058db33bc6bafc8-ba68f99c0ded4689",
     "claim": "safe",
     "reason": "The initializer stops only when the closure returns more than the capacity or leaves returned bytes unwritten. The loop writes buffer[count] and then adds one to count, only while count < buffer.count, so the count it returns is at most the capacity and every byte below it is written.",
-    "writer": 9652
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Code.swift init call",
-    "digest": "f2e2d63b5e044a98-aed72dd648389e14",
+    "digest": "38c46aaffbbaf03b-1bb7d5a16cd69fe0",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, init(unchecked:): the caller states that the byte is below 0x80. init(_: Byte) beside it checks and throws. It stays public because other packages build codes from bytes they have already classified.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Code.swift combined call",
-    "digest": "67b24cac2a6f9560-aed72dd648389e14",
+    "digest": "0e71ff654c349d9a-1bb7d5a16cd69fe0",
     "claim": "safe",
     "reason": "combined is internal, and its only callers are the operators &, | and ^ beside it. Each hands over the bits of two ASCII.Code.underlying values, and every initializer of ASCII.Code keeps those below 0x80, so bit 7 is clear in both and in the result. A mask here made a chain of these operators three times slower (0.26 ns to 0.78 ns an operation, median of five).",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Code.swift init call",
-    "digest": "5e16c0e03158b0d8-aed72dd648389e14",
+    "digest": "9dfe2c6a3c7d60fc-1bb7d5a16cd69fe0",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither fail nor return nothing, and a literal from 0x80 has no code. The test 'the first value past ASCII stops the process' holds the boundary.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Decimal.swift _write index",
-    "digest": "e925b82c8af5ef0c-43a7d80a37263512",
+    "digest": "04ae7dde74f796a4-952b3a2d47d72917",
     "claim": "safe",
     "reason": "The guard above lets through only a magnitude greater than UInt64.max, so Magnitude has more than 64 bits. The divisor 10_000_000_000_000_000_000 is a UInt64, so it arrives whole and is not zero, and an unsigned quotient always fits.",
-    "writer": 9652
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Namespace.swift owner call",
-    "digest": "ef77ce85cad0f3cd-27ea64e3545ceae8",
+    "digest": "ded6d63e4b260ee6-175c721d52016d2b",
     "claim": "safe",
     "reason": "The namespace is constrained to Owner.Underlying == UInt8, which leaves out every listed initializer that carries a UInt. The one initializer of this package behind the constraint is ASCII.Code.init, which refuses only a value from 0x80, and the mask on this line keeps the value below 0x80.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII/ASCII.Validation.swift _isAllASCIIFast unseen",
-    "digest": "bc901ed89547abe8-cdaaa8ace5ae889b",
+    "digest": "5f9add404af78960-ea343853163f3bb5",
     "claim": "safe",
     "reason": "The load reads the eight bytes from i, and the while line lets it run only when i + 8 <= count, with i starting at 0 and only growing. base and count come from the same buffer. loadUnaligned asks no alignment, and UInt64 is a trivial type.",
-    "writer": 9652
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-serializer/Serializable ASCII/ASCII.Serializable where RawValue is Byte array.swift serialize call",
-    "digest": "0d1c40e5edd492e1-3093f4de2422e3e6",
+    "digest": "e23f79be0a2667c7-c62fec6a2cf150f8",
     "claim": "precondition",
     "reason": "ASCII.Serializable.serialize(_:into:) is a protocol requirement that can neither fail nor return nothing, and a raw value with a byte from 0x80 breaks what the conformance states. The test 'The byte array serializer traps for a raw value that is not ASCII' holds it.",
-    "writer": 9658
+    "writer": 11708
   },
   {
     "place": "Sources/ASCII Grammar/Absorbed/swift-ascii-parser/ASCII Decimal Parser/ASCII.Decimal.Float.Parser.swift ASCII.Decimal.Float.Parser.parse condition",
