@@ -83,4 +83,8 @@
             ASCII.Decimal.serialize(value.magnitude, into: &buffer)
         }
     }
+
+    extension ASCII.Decimal.Coder: Swift.Sendable where Input: Swift.Sendable, Buffer: Swift.Sendable, T: Swift.Sendable {}
+    extension ASCII.Decimal.Coder: Swift.Equatable where Input: Swift.Equatable, Buffer: Swift.Equatable, T: Swift.Equatable {}
+    extension ASCII.Decimal.Coder: Swift.Hashable where Input: Swift.Hashable, Buffer: Swift.Hashable, T: Swift.Hashable {}
 #endif

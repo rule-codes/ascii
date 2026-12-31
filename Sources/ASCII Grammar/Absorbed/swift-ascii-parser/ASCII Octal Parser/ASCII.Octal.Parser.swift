@@ -51,4 +51,8 @@
             }
         }
     }
+
+    extension ASCII.Octal.Parser: Swift.Sendable where Input: Swift.Sendable, T: Swift.Sendable {}
+    extension ASCII.Octal.Parser: Swift.Equatable where Input: Swift.Equatable, T: Swift.Equatable {}
+    extension ASCII.Octal.Parser: Swift.Hashable where Input: Swift.Hashable, T: Swift.Hashable {}
 #endif

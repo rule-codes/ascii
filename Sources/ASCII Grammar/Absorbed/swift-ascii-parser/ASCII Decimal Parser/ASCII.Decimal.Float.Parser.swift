@@ -467,4 +467,8 @@
             return Double(bitPattern: signBit | expBits | mantBits)
         }
     }
+
+    extension ASCII.Decimal.Float.Parser: Swift.Sendable where Input: Swift.Sendable, T: Swift.Sendable {}
+    extension ASCII.Decimal.Float.Parser: Swift.Equatable where Input: Swift.Equatable, T: Swift.Equatable {}
+    extension ASCII.Decimal.Float.Parser: Swift.Hashable where Input: Swift.Hashable, T: Swift.Hashable {}
 #endif

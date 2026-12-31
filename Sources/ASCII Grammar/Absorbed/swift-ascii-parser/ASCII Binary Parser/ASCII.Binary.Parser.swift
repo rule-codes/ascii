@@ -51,4 +51,8 @@
             }
         }
     }
+
+    extension ASCII.Binary.Parser: Swift.Sendable where Input: Swift.Sendable, T: Swift.Sendable {}
+    extension ASCII.Binary.Parser: Swift.Equatable where Input: Swift.Equatable, T: Swift.Equatable {}
+    extension ASCII.Binary.Parser: Swift.Hashable where Input: Swift.Hashable, T: Swift.Hashable {}
 #endif
