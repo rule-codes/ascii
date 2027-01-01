@@ -1,5 +1,6 @@
 #if Serializer
     import ASCII_Grammar
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     enum Accent: String, ASCII.Serializable {
@@ -7,7 +8,7 @@
     }
 
     extension Accent {
-        @Suite(.timeLimit(.minutes(1))) struct `A raw value that is not ASCII breaks the conformance` {
+        @Suite(.hang) struct `A raw value that is not ASCII breaks the conformance` {
         }
     }
 

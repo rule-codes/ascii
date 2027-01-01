@@ -1,5 +1,6 @@
 import ASCII
 import Byte
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 private let table1: [(UInt8, UInt8)] = [
@@ -222,7 +223,7 @@ struct `ASCII.Code Tests` {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the first value past ASCII stops the process`() async {
         await #expect(processExitsWith: .failure) { _ = ASCII.Code(0x80 as UInt8) }
         await #expect(processExitsWith: .failure) { _ = ASCII.Code(unchecked: Byte(bitPattern: 0x80)) }

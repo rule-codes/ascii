@@ -71,6 +71,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/serializer", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/random", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -125,6 +126,7 @@ let package = Package(
                 .target(name: "ASCII"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Carrier", package: "carrier"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -152,6 +154,7 @@ let package = Package(
                 ),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Coder"])),
                 .product(name: "Random", package: "random", condition: .when(traits: ["Parser"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .target(

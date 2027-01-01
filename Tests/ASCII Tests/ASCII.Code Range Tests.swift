@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import ASCII
@@ -5,7 +6,7 @@ import Testing
 enum `ASCII.Code Range Tests` {}
 
 extension `ASCII.Code Range Tests` {
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `An ASCII code holds only 0x00 to 0x7F` {
     }
 }
