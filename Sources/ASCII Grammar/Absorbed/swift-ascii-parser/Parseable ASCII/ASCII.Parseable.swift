@@ -11,4 +11,13 @@
             where Bytes.Element == Byte
         }
     }
+
+    extension ASCII.Parseable {
+
+        @_disfavoredOverload
+        @inlinable
+        public init(ascii text: some StringProtocol) throws(Failure) {
+            try self.init(ascii: text.utf8.lazy.map(Byte.init(bitPattern:)))
+        }
+    }
 #endif
